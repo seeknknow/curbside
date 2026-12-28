@@ -31,17 +31,17 @@ KennowTech provides Curbside free of charge and without obligation. The software
 
 ## See Curbside in action
 
-These screenshots show earlier previews. Version 0.1.9 adds About and update controls.
+**Curbside 0.1.9** · Select any image to see it full size. These examples use Wednesday and Thursday routes.
 
-| Android app | Android home screen widget |
+| Android app | Home screen widget |
 | --- | --- |
-| [![Curbside on a Pixel showing pickup day, bulk booking and an 11 PM reminder](docs/screenshots/android.png)](docs/screenshots/android.png) | [![Android widget showing trash only and the bulk sticker deadline](docs/screenshots/widget.png)](docs/screenshots/widget.png) |
+| ![Pixel app showing About, Thursday trash and an 11 PM reminder](docs/screenshots/android.png) | ![Tap the carts for About or the arrow to check for updates](docs/screenshots/widget.png) |
 
-| Desktop tray app on Linux | Native KDE Plasma widget |
-| --- | --- |
-| ![Desktop flyout with Wednesday trash, bulk booking and reminder settings](docs/screenshots/desktop.png) | ![Plasma popup with Thursday trash and the bulk booking deadline](docs/screenshots/plasma.png) |
+| Linux tray | KDE Plasma | Windows tray |
+| --- | --- | --- |
+| ![Wednesday trash and verified calendar revision 7](docs/screenshots/desktop.png) | ![Plasma showing Up to date and the refresh button](docs/screenshots/plasma.png) | ![Light theme from the Windows package rendered in Electron on Linux](docs/screenshots/windows.png) |
 
-[See all editions on KennowTech](https://apps.kennowtech.com/curbside/#screenshots), including the Windows tray interface. These screenshots show sample dates and two different routes. Choose your own normal weekday during setup.
+The Windows panel uses the Windows package rendered in Electron on Linux. See the [website gallery](https://apps.kennowtech.com/curbside/#screenshots) or open a close-up of [Android About](docs/screenshots/android-about.png), [Android update results](docs/screenshots/updates.png), [desktop About](docs/screenshots/desktop-about.png) or [Plasma About](docs/screenshots/plasma-about.png).
 
 ## Try the Android preview
 
