@@ -33,17 +33,17 @@ KennowTech provides Curbside free of charge and without obligation. The software
 
 ## See Curbside in action
 
-**Curbside 0.1.9 screenshots** · Select any image to see it full size. These examples use Wednesday and Thursday routes.
+**Curbside 0.1.10 screenshots** · Select any image to see it full size. These examples use Wednesday and Thursday routes.
 
 | Android app | Home screen widget |
 | --- | --- |
-| ![Pixel app showing About, Thursday trash and an 11 PM reminder](docs/screenshots/android.png) | ![Tap the carts for About or the arrow to check for updates](docs/screenshots/widget.png) |
+| ![Pixel app showing About, Thursday trash and an 11 PM reminder](docs/screenshots/android.png?v=0.1.10) | ![Tap the carts for About or the arrow to check for updates](docs/screenshots/widget.png?v=0.1.10) |
 
 | Linux tray | KDE Plasma | Windows tray |
 | --- | --- | --- |
-| ![Wednesday trash and verified calendar revision 7](docs/screenshots/desktop.png) | ![Plasma showing Up to date and the refresh button](docs/screenshots/plasma.png) | ![Light theme from the Windows package rendered in Electron on Linux](docs/screenshots/windows.png) |
+| ![Wednesday trash and verified calendar revision 8](docs/screenshots/desktop.png?v=0.1.10) | ![Plasma showing Up to date and the refresh button](docs/screenshots/plasma.png?v=0.1.10) | ![Light theme in Windows 11](docs/screenshots/windows.png?v=0.1.10) |
 
-The Windows panel uses the Windows package rendered in Electron on Linux. See the [website gallery](https://apps.kennowtech.com/curbside/#screenshots) or open a close-up of [Android About](docs/screenshots/android-about.png), [Android update results](docs/screenshots/updates.png), [desktop About](docs/screenshots/desktop-about.png) or [Plasma About](docs/screenshots/plasma-about.png).
+The Windows screenshot was captured in Windows 11 using LSW. See the [website gallery](https://apps.kennowtech.com/curbside/#screenshots) or open a close-up of [Android About](docs/screenshots/android-about.png?v=0.1.10), [Android update results](docs/screenshots/updates.png?v=0.1.10), [desktop About](docs/screenshots/desktop-about.png?v=0.1.10) or [Plasma About](docs/screenshots/plasma-about.png?v=0.1.10).
 
 ## Try the Android preview
 
