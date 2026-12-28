@@ -327,7 +327,7 @@ PlasmoidItem {
             }
             PC.CheckBox {
                 Kirigami.Theme.textColor: desktopColors.windowText
-                text: "Check for signed calendar updates"
+                text: "Update widget and calendar automatically"
                 checked: Plasmoid.configuration.autoCalendar
                 onToggled: { Plasmoid.configuration.autoCalendar = checked; if (checked) root.sync() }
             }
@@ -336,6 +336,8 @@ PlasmoidItem {
                 wrapMode: Text.Wrap
                 text: root.report ? "Calendar through " + root.report.coverage + " · " +
                     (root.report.revision ? "Revision " + root.report.revision : "Bundled dates") +
+                    (root.report.installed && root.report.installed !== "0.1.7" ? "\nWidget " + root.report.installed + " installed · loads at next login" : "") +
+                    (root.report.softwareFailed ? "\nWidget update failed · retrying daily" : "") +
                     (root.report.failed && Plasmoid.configuration.autoCalendar ? "\nUpdate feed unavailable" : "") : root.title
             }
             PC.Label { text: "Central time · Audio plays for up to 30 seconds"; opacity: 0.8 }

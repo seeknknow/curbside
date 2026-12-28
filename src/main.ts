@@ -69,7 +69,7 @@ function accept(raw:string){
  return verified
 }
 async function check(){
- if(!key||prefs.offline||busy||install)return
+ if(!key||prefs.offline||busy)return
  busy=true
  try{
   const response=await fetch(host+'feed.json',{redirect:'error',signal:AbortSignal.timeout(15000)})
@@ -78,7 +78,17 @@ async function check(){
   const feed=accept(raw)
   save('feed.json',raw)
   status='Calendar verified · revision '+revision
-  if(app.isPackaged&&feed.version!==app.getVersion())install=await program(feed)
+  if(app.isPackaged&&!install){
+   try{install=await program(feed,app.getVersion(),()=>!prefs.offline)}
+   catch{status='Calendar verified · app update failed, will retry'}
+   if(install){
+    status='Verified '+feed.version+' · restarting when idle'
+    const timer=setInterval(()=>{
+     if(prefs.offline){clearInterval(timer);install=undefined;return}
+     if(!panel?.isVisible()&&install){clearInterval(timer);install()}
+    },60000)
+   }
+  }
  }catch{status='Check failed · using saved calendar'}
  finally{busy=false;refresh()}
 }
@@ -172,8 +182,8 @@ function refresh(){
  {label:'Bulk booking · Tuesday at '+clockTime(prefs.bulkMinute!),type:'checkbox',checked:!!prefs.bulk,click:()=>set({bulk:!prefs.bulk})},
  {label:'Edit times and sound',click:showPanel}]},
  {label:'Calendar and updates',submenu:[info(prefs.offline?'Automatic checks paused':status),...calendars.map(c=>link(c.year+' · Village PDF ↗',c.source)),
- {label:'Check automatically',type:'checkbox',enabled:!!key,checked:!!key&&!prefs.offline,click:()=>{set({offline:!prefs.offline});void check()}},
- {label:'Check now',enabled:!!key&&!prefs.offline,click:()=>{void check()}}]},
+ {label:'Update calendar and app automatically',type:'checkbox',enabled:!!key,checked:!!key&&!prefs.offline,click:()=>{set({offline:!prefs.offline});void check()}},
+ {label:'Check now',enabled:!!key&&!prefs.offline&&!busy,click:()=>{void check()}}]},
  {label:'About Curbside',submenu:[{label:'About and privacy',click:()=>{void dialog.showMessageBox({title:'Curbside',message:'Curbside '+app.getVersion()+' · KennowTech',detail:'Free and open source under MIT. Independent of the Village. No advertising, telemetry or account. Your route, preferences, reminder dates and verified schedules stay on this device. Street lookup works offline. Checks contact KennowTech without a street or route. The server can see your IP address. External links open in your browser.\n\nGreenville Public Works · 920-757-7276'})}},link('KennowTech ↗','https://kennowtech.com/'),link('Support Curbside (optional) ↗',host+'donate/')]} )
  if(install)items.push({label:'Restart to install verified update',click:install})
  items.push(sep,{label:'Quit Curbside',click:()=>app.quit()})

@@ -4,13 +4,13 @@ This edition uses the Plasma panel, native controls, shell popup, colors and com
 
 ## Local installation
 
-Use Plasma 6 with plasma5support, KDE Notifications, Qt Multimedia, Qt Quick Dialogs and Node.js 22 or newer on PATH. Use the standard per-user Plasma data location. Install the preview with `kpackagetool6 -t Plasma/Applet -i /absolute/path/to/com.kennowtech.curbside-0.1.6.plasmoid`. Use `-u` for a package upgrade. Add Curbside to the panel from the widget picker. Plasma restores the widget at login.
+Use Plasma 6 with plasma5support, KDE Notifications, Qt Multimedia, Qt Quick Dialogs and Node.js 22 or newer on PATH. Use the standard per-user Plasma data location. Install the preview with `kpackagetool6 -t Plasma/Applet -i /absolute/path/to/com.kennowtech.curbside-0.1.7.plasmoid`. Use `-u` for a package upgrade. Add Curbside to the panel from the widget picker. Plasma restores the widget at login.
 
 Open the wrench to enable a reminder and set its hour, minute and AM or PM in Central time. The two reminders share a sound. Choose a built-in tone or use the folder button to pick a local audio file. Test previews up to 30 seconds. The audio file stays local. System notification settings can affect banners and sound.
 
 Pick a weekday or choose **Help me find my day · offline**. Streets with multiple routes use a block and an odd or even side. No street selection is sent to a server. The settings button controls optional reminders and signed calendar checks.
 
-A short-lived Node process runs the same schedule and signature code as the desktop edition. It runs locally on expansion and half-hour boundaries, with a daily network check when enabled. The shell starts no Electron process. The calendar cache lives under the user's data directory in curbside/calendar.json. New program versions require a package upgrade. When offline, the widget uses saved or bundled dates and reports missing coverage.
+A short-lived Node process runs the same schedule and signature code as the desktop edition. It runs locally on expansion and half-hour boundaries, with a daily network check when enabled. The shell starts no Electron process. The calendar cache lives under the user's data directory in curbside/calendar.json. From 0.1.7, enabled checks also install newer signed widget packages under your account. The new panel interface loads at your next login. Curbside never restarts the shell. When offline, the widget uses saved or bundled dates and reports missing coverage.
 
 ## Maintainers
 

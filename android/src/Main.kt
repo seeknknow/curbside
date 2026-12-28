@@ -238,7 +238,7 @@ class Main:Activity(){
         }
         body.block{
             label("Calendar and updates",17,ink,true)
-            toggle("Daily update checks","auto",true)
+            toggle("Automatic app and calendar updates","auto",true)
             label("Dates through "+s.coverage+" · "+if(prefs.contains("revision"))"Signed revision "+prefs.getInt("revision",0) else "Bundled calendar")
             if(checkStatus.isNotEmpty())label(checkStatus)
             button("Check now"){
@@ -248,10 +248,18 @@ class Main:Activity(){
                     runOnUiThread{if(!isDestroyed){checkStatus=if(ok)"Verified signed calendar." else "Feed unavailable. Kept existing dates.";render()}}
                 }.start()
             }
-            val newer=prefs.getString("androidVersion","").orEmpty()
-            if(newer.isNotEmpty()&&newer!="0.1.6")button("Android release "+newer+" ↗"){link(site)}
+            if(prefs.getBoolean("auto",true)){
+                if(!packageManager.canRequestPackageInstalls()){
+                    button("Allow automatic app updates"){
+                        runCatching{startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,Uri.parse("package:"+packageName)))}
+                            .onFailure{message("Install permission unavailable")}
+                    }
+                }
+                prefs.getString("installStatus","")?.takeIf{it.isNotEmpty()}?.let{label(it)}
+                label("Android may ask for confirmation. Updates use the same signing identity.")
+            }
             label("Checks contact KennowTech without sending your address, route or audio. No tracking or account.")
-            label("Curbside 0.1.6 · MIT · Free from KennowTech. Independent of the Village.")
+            label("Curbside "+appVersion+" · MIT · Free from KennowTech. Independent of the Village.")
             addView(TextView(this@Main).apply{
                 text="Support Curbside (optional) ↗"
                 textSize=13f

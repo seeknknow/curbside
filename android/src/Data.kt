@@ -51,7 +51,7 @@ class Summary(context:Context,val now:ZonedDateTime=ZonedDateTime.now(central)){
     val book=booking?.let{(if(it==bulk.firstOrNull())"Book by noon " else "For "+it.date.shortDate()+", book by noon ")+it.deadline.toLocalDate().shortDate()}?:"No open booking dates"
     val coverage=years.keys.max()
 }
-fun Context.checkFeed():Boolean=runCatching{
+fun Context.checkFeed():Boolean=synchronized(Sync::class.java){runCatching{
     val conn=URL(site+"feed.json").openConnection() as HttpsURLConnection
     val raw=try{
         conn.connectTimeout=6000;conn.readTimeout=6000;conn.instanceFollowRedirects=false
@@ -78,7 +78,10 @@ fun Context.checkFeed():Boolean=runCatching{
     val version=data.optString("androidVersion","")
     require(version.isEmpty()||version.matches(Regex("[0-9]+[.][0-9]+[.][0-9]+")))
     prefs.edit().putString("plans",calendars.toString()).putInt("revision",rev).putString("androidVersion",version).commit()
-}.getOrDefault(false)
+    runCatching{updateSoftware(version,data.optJSONObject("files")?.optString("android").orEmpty())}
+        .onFailure{updateStatus("App update failed. Your installed version is unchanged.")}
+    true
+}.getOrDefault(false)}
 fun Context.autoSync(){
     val jobs=getSystemService(JobScheduler::class.java)!!
     if(!prefs.getBoolean("auto",true)){jobs.cancel(72);return}

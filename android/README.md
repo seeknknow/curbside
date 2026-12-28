@@ -4,7 +4,7 @@ The APK includes a 4×2 home screen widget. Select your route using the local st
 
 Cart alerts run the evening or day before pickup at your selected Central time. Optional bulk reminders run the day before the Wednesday noon booking deadline. Enable notifications and exact alarms for precise scheduling. Android notification volume and Do Not Disturb apply. Select silence, one of three tones or a file through the system picker.
 
-The calendar works offline through 2026. Daily checks can be turned off. Checks contact KennowTech for a signed calendar and optional androidVersion field. The server sees normal connection metadata. A missed check keeps the last available dates. New app versions require manual installation with the same signing identity.
+The calendar works offline through 2026. Daily checks can be turned off. Checks contact KennowTech for a signed feed. The server sees normal connection metadata. Open **Calendar and updates → Allow automatic app updates** and grant Android's install permission to Curbside only if you trust it. Curbside verifies the signed SHA-512 digest, package name, higher version code and installed signing certificate before requesting a self-update. Android may require a confirmation notification. If notifications are disabled, enable them and use **Check now** to retry. Turning off automatic checks pauses new app downloads. The launcher widget updates with the app.
 
 ## Build from the repository root
 
