@@ -25,7 +25,7 @@ This release fixes the paused update message and improves button contrast on lig
 
 The same [signed calendar](calendar/feed.json) serves all four editions. Leave calendar checks enabled to receive verified dates without reinstalling. Offline devices keep their saved schedule.
 
-> **Public preview 0.1.10.** Bundled dates end December 31, 2026. No verified 2027 calendar is included. If dates run out, use the [Village’s official page](https://www.greenvillewi.gov/department/garbage_and_recycling.php) until an updated calendar arrives. Independent of the Village and provided as is without warranty. Alerts may be late or missed. Confirm your route, holiday changes, fees and booking deadlines directly with Public Works.
+> **Public preview 0.1.10.** The signed update covers pickups through December 31, 2027. The installers include 2026, so connect once and use **Check for updates** to save 2027 dates offline. See the [Village calendar](https://www.greenvillewi.gov/2027%20Curbside%20Pick-Up%20and%20Holiday%20Schedule.pdf?t=202612280829030). Independent of the Village and provided as is without warranty. Alerts may be late or missed. Confirm your route, holiday changes, fees and booking deadlines directly with Public Works.
 
 KennowTech provides Curbside free of charge and without obligation. The software is fully open source under the MIT license. Fork it for your own community. Ideas, corrections and improvements are welcome.
 
@@ -47,7 +47,7 @@ The Windows screenshot was captured in Windows 11 using LSW. See the [website ga
 
 ## Try the Android preview
 
-Install the signed [Android 13+ app](android/README.md), select your regular weekday or find it offline, then tap **Add to home screen**. Tap the widget to change routes, themes, alerts or update settings. Calendar coverage currently ends in 2026.
+Install the signed [Android 13+ app](android/README.md), select your regular weekday or find it offline, then tap **Add to home screen**. Tap the widget to change routes, themes, alerts or update settings. Connect once for the signed 2027 calendar.
 
 ## Try the desktop preview
 
@@ -80,9 +80,9 @@ A manual check runs immediately, even when scheduled checks are paused. It verif
 
 ## Roadmap to 1.0.0
 
-Curbside stays in preview until we verify the Village’s 2027 calendar. The release date depends on the published schedule.
+Curbside stays in preview pending confirmation of the November 24 exception and completion of release testing.
 
-1. **Check every route.** Compare all pickup dates, recycling weeks, holiday shifts and bulk deadlines against the Village’s calendar. Publish the reviewed dates in the signed feed.
+1. **Confirm Thanksgiving week.** Curbside assumes recycling on Wednesday, November 24, 2027 based on the two-week cycle. The Village PDF leaves that cell blank. Thursday and Friday routes move to November 26 and 27 respectively, both with recycling. Bulk pickup moves to Friday, November 26, with a Wednesday noon deadline.
 2. **Test the year change.** Check the last 2026 and first 2027 pickups on every edition, including an offline restart after the calendar has synced.
 3. **Confirm reminders.** Check that an 11 PM Central alert sounds once, shows the right carts and leaves the next reminder scheduled.
 4. **Verify upgrades.** Confirm the four editions keep route, theme and sound preferences through an update. Recheck public downloads and recovery after an interrupted download.
@@ -105,10 +105,10 @@ For a fork, replace the source URLs, geography, timezone, weekly rules, contact 
 
 ## Calendar maintenance
 
-The [live feed](https://apps.kennowtech.com/curbside/feed.json) and [repository mirror](calendar/feed.json) contain signed calendar data. Published release assets remain snapshots. The watcher compares the official PDF with the latest signed revision. A changed PDF triggers a separate review of both pages. For a 2027 calendar-only update, `bun tools/calendar-update.ts PRIVATE_KEY_PATH` compares the extracted candidate with an independently verified review in `scratch/2027.review.json` and checks the PDF hash. It stages a new signed feed without changing software versions. Keep keys outside the repository. Publish only after checking the source and tests, then verify both mirrors.
+The [live feed](https://apps.kennowtech.com/curbside/feed.json) and [repository mirror](calendar/feed.json) contain signed calendar data. Published release assets remain snapshots. The watcher compares the official PDF with the latest signed revision. A changed PDF triggers a separate review of every page. For a 2027 calendar-only update, `bun tools/calendar-update.ts PRIVATE_KEY_PATH` compares the extracted candidate with an independently verified review in `scratch/2027.review.json` and checks the PDF hash. It stages a new signed feed without changing software versions. Keep keys outside the repository. Publish only after checking the source and tests, then verify both mirrors.
 
 1. Run `bun tools/zones.ts` to regenerate the aggregate street index. Review changed routes and test ambiguous blocks before packaging.
-2. Run `bun tools/watch.ts` daily with Poppler and Tesseract available. New PDF bytes, missing links, missing years or changed bulk wording require review. The layout reader expects the Greenville 2026 grid. It groups marked days by service week, checks cadence and compares holiday moves with the number of Friday bulk exceptions in the scanned text.
-3. Review both pages against the generated candidate under `scratch/`. Check all three weekdays, New Year boundaries, bulk deadlines and missing colors. The inferred holiday rule needs review each year. Do not sign uncertain dates as definite. Update the bundled baseline in src/schedule.ts and tests when accepting a new year.
+2. Run `bun tools/watch.ts` daily with Poppler and Tesseract available. New PDF bytes, missing links, missing years or changed bulk wording require review. This checkout’s original layout reader expects the Greenville 2026 grid. The 2027 PDF uses a different single-page layout. It groups marked days by service week, checks cadence and compares holiday moves with the number of Friday bulk exceptions in the scanned text.
+3. Review all pages against the generated candidate under `scratch/`. Check all three weekdays, New Year boundaries, bulk deadlines and missing colors. The inferred holiday rule needs review each year. Do not sign uncertain dates as definite. Update the bundled baseline in src/schedule.ts and tests when accepting a new year.
 4. Build all four editions on a trusted host. Increase Android versionCode and align package, widget and Android versions. Run `bun tools/sign.ts REVISION PRIVATE_KEY_PATH [REVIEWED_JSON ...]` with an increasing integer and an Ed25519 private key stored outside the checkout. Keep the public key in release.pub. Before replacing the feed, keep the previous Plasma package in dist and run `bun tools/verify-release.ts` on Linux. Retain all supported years in each revision.
 5. After release approval, serve the exact packages, block maps and latest YAML files under /curbside/releases/ on KennowTech.com. Publish dist/feed.json last at /curbside/feed.json. Calendar-only revisions can reference the existing packages. The app verifies the feed signature and checks downloaded installer bytes against its signed SHA-512 digest before installation. Test a complete upgrade on each supported system before public rollout.

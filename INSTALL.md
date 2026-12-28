@@ -1,6 +1,6 @@
 # Getting started with Curbside 0.1.10
 
-[Get the free public preview](https://apps.kennowtech.com/curbside/) for Greenville, Wisconsin. Choose one desktop edition to avoid duplicate reminders. There is no macOS build yet. Bundled coverage ends December 31, 2026. Check the [official calendar](https://www.greenvillewi.gov/department/garbage_and_recycling.php) whenever a date is missing or uncertain.
+[Get the free public preview](https://apps.kennowtech.com/curbside/) for Greenville, Wisconsin. Choose one desktop edition to avoid duplicate reminders. There is no macOS build yet. The installer includes 2026. Use **Check for updates** online once for coverage through December 31, 2027. Recycling on November 24, 2027 follows the two-week cycle pending Village confirmation. Check the [official calendar](https://www.greenvillewi.gov/department/garbage_and_recycling.php) whenever a date is missing or uncertain.
 
 ## Upgrading from an earlier preview
 
