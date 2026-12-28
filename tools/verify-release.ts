@@ -26,6 +26,12 @@ try{
  const active=join(work,widget)
  execFileSync('unzip',['-q',resolve('dist',widget+'-'+last.version+'.plasmoid'),'-d',active])
  assert.equal(widgetVersion(active),last.version)
+ globalThis.fetch=(async()=>new Response(new ReadableStream({start(controller){
+  controller.enqueue(new Uint8Array([80,75]))
+  controller.error(new Error('interrupted'))
+ }}))) as typeof fetch
+ await assert.rejects(upgradeWidget(feed,work))
+ assert.equal(widgetVersion(active),last.version)
  globalThis.fetch=(async()=>new Response('tampered')) as typeof fetch
  await assert.rejects(upgradeWidget(feed,work))
  assert.equal(widgetVersion(active),last.version)

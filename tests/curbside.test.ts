@@ -26,8 +26,9 @@ test('C1 · 2026 independently enumerated holiday moves',()=>{
 test('C1 · Central time, daylight saving and expiry',()=>{
  expect(local(new Date('2026-07-02T04:10:00Z')).date).toBe('2026-07-01')
  expect(local(new Date('2026-12-30T05:59:00Z')).date).toBe('2026-12-29')
- expect(next('2026-12-27','Friday')).toBeUndefined()
- expect(next('2027-01-02')).toBeUndefined()
+ expect(next('2026-12-27','Friday')).toMatchObject({date:'2027-01-02',moved:true,recycling:false})
+ expect(next('2027-01-02')).toMatchObject({date:'2027-01-07',recycling:true})
+ expect(next('2028-01-01')).toBeUndefined()
  expect(next('2026-05-30','Friday').recycling).toBe(true)
 })
 test('B1 · bulk holidays and cutoff',()=>{
@@ -46,6 +47,9 @@ test('U1 · reject tampering, stale revisions and wrong installer',async()=>{
  const payload=JSON.stringify({revision:4,version:'0.1.0',calendars:base,files:{}})
  const raw=JSON.stringify({payload,signature:sign(null,Buffer.from(payload),pair.privateKey).toString('base64')})
  expect(readSigned(raw,key,3).revision).toBe(4)
+ const old=JSON.stringify({revision:3,version:'0.1.0',calendars:base.slice(0,1),files:{}})
+ const stale=JSON.stringify({payload:old,signature:sign(null,Buffer.from(old),pair.privateKey).toString('base64')})
+ expect(()=>readSigned(stale,key,1)).toThrow('Missing baseline')
  expect(()=>readSigned(raw,key,5)).toThrow()
  expect(()=>readSigned(raw.replace('0.1.0','9.9.9'),key,1)).toThrow()
  const digest=createHash('sha512').update(await Bun.file('release.pub').bytes()).digest('base64')

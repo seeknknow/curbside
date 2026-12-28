@@ -6,26 +6,26 @@ I have the Village calendar stuck to my refrigerator with a magnet. At 11 PM, my
 
 I spend most of my time on my PC or my phone, so I put the answer there. I built Curbside for my own household in Greenville, Wisconsin. I hope you find it useful too.
 
-Curbside is the first release from [KennowTech Apps](https://apps.kennowtech.com/). [See the roadmap to 1.0.0](#roadmap-to-100).
+Curbside is the first release from [KennowTech Apps](https://apps.kennowtech.com/). [What’s in 1.0.0](#release-100).
 
-## Download Curbside 0.1.10
+## Download Curbside 1.0.0
 
-This release fixes the paused update message and improves button contrast on light desktops. Plasma follows the shell theme even when application colors differ.
+All four editions include Greenville’s verified 2026 and 2027 schedules. A fresh installation works offline from the first launch.
 
-[GitHub release and checksums](https://github.com/seeknknow/curbside/releases/tag/v0.1.10) · [How automatic updates work](#automatic-updates-from-017)
+[GitHub release and checksums](https://github.com/seeknknow/curbside/releases/tag/v1.0.0) · [How automatic updates work](#automatic-updates-from-017)
 
 | Your device | Direct download | Before installing |
 | --- | --- | --- |
-| Android 13+ | [Android app and widget · APK](https://apps.kennowtech.com/curbside/releases/Curbside-0.1.10.apk) | Developer-signed, outside Google Play |
-| Windows x64 | [Windows installer · EXE](https://apps.kennowtech.com/curbside/releases/Curbside%20Setup%200.1.10.exe) | Unsigned preview, tested in a Windows 11 VM |
-| KDE Plasma 6 | [Native widget · Plasmoid](https://apps.kennowtech.com/curbside/releases/com.kennowtech.curbside-0.1.10.plasmoid) | Requires Node.js 22+ |
-| Linux x64 | [Desktop app · AppImage](https://apps.kennowtech.com/curbside/releases/Curbside-0.1.10.AppImage) | Needs a system tray |
+| Android 13+ | [Android app and widget · APK](https://apps.kennowtech.com/curbside/releases/Curbside-1.0.0.apk) | Developer-signed, outside Google Play |
+| Windows x64 | [Windows installer · EXE](https://apps.kennowtech.com/curbside/releases/Curbside%20Setup%201.0.0.exe) | Unsigned installer, tested in a Windows 11 VM |
+| KDE Plasma 6 | [Native widget · Plasmoid](https://apps.kennowtech.com/curbside/releases/com.kennowtech.curbside-1.0.0.plasmoid) | Requires Node.js 22+ |
+| Linux x64 | [Desktop app · AppImage](https://apps.kennowtech.com/curbside/releases/Curbside-1.0.0.AppImage) | Needs a system tray |
 
 [Setup and removal](INSTALL.md) · [Checksums](https://apps.kennowtech.com/curbside/releases/SHA256SUMS) · [All releases](https://github.com/seeknknow/curbside/releases) · [KennowTech downloads](https://apps.kennowtech.com/curbside/) · [Contribute](CONTRIBUTING.md)
 
 The same [signed calendar](calendar/feed.json) serves all four editions. Leave calendar checks enabled to receive verified dates without reinstalling. Offline devices keep their saved schedule.
 
-> **Public preview 0.1.10.** The signed update covers pickups through December 31, 2027. The installers include 2026, so connect once and use **Check for updates** to save 2027 dates offline. See the [Village calendar](https://www.greenvillewi.gov/Village%20of%20Greenville%20Jan-March%202027.png?t=202612280859570). Independent of the Village and provided as is without warranty. Alerts may be late or missed. Confirm your route, holiday changes, fees and booking deadlines directly with Public Works.
+> **Coverage through December 31, 2027.** See the [Village calendar](https://www.greenvillewi.gov/Village%20of%20Greenville%20Jan-March%202027.png?t=202612280859570). Independent of the Village and provided as is without warranty. Alerts may be late or missed. Confirm your route, holiday changes, fees and booking deadlines directly with Public Works.
 
 KennowTech provides Curbside free of charge and without obligation. The software is fully open source under the MIT license. Fork it for your own community. Ideas, corrections and improvements are welcome.
 
@@ -45,11 +45,11 @@ KennowTech provides Curbside free of charge and without obligation. The software
 
 The Windows screenshot was captured in Windows 11 using LSW. See the [website gallery](https://apps.kennowtech.com/curbside/#screenshots) or open a close-up of [Android About](docs/screenshots/android-about.png?v=0.1.10), [Android update results](docs/screenshots/updates.png?v=0.1.10), [desktop About](docs/screenshots/desktop-about.png?v=0.1.10) or [Plasma About](docs/screenshots/plasma-about.png?v=0.1.10).
 
-## Try the Android preview
+## Android app and widget
 
-Install the signed [Android 13+ app](android/README.md), select your regular weekday or find it offline, then tap **Add to home screen**. Tap the widget to change routes, themes, alerts or update settings. Connect once for the signed 2027 calendar.
+Install the signed [Android 13+ app](android/README.md), select your regular weekday or find it offline, then tap **Add to home screen**. Tap the widget to change routes, themes, alerts or update settings.
 
-## Try the desktop preview
+## Desktop editions
 
 KDE users can install the [native Plasma 6 widget](plasma/README.md) for a panel popup that follows their shell theme. The cross-platform tray app below works independently.
 
@@ -57,8 +57,8 @@ Left-click the tray icon to toggle the collection popup. Click away or press Esc
 
 **Appearance** offers Follow system, Light and Dark. Follow system reads KDE window and selection colors locally and uses the desktop light/dark preference on other platforms. The translucent popup is part of the tray app and does not require a Plasma extension. On KDE Wayland with XWayland, run with `GTK_IM_MODULE=xim` scoped to Curbside and pass `--ozone-platform=x11` at startup for panel positioning.
 
-- On Linux, make the AppImage executable and launch it on a desktop with a system tray. If FUSE is unavailable, use `./Curbside-0.1.10.AppImage --appimage-extract-and-run`. KDE Plasma is the tested desktop.
-- On Windows, the preview installer is unsigned by Microsoft Authenticode. We tested installation and the tray panel in Windows 11 using LSW’s QEMU emulator. Verify the release checksum before use.
+- On Linux, make the AppImage executable and launch it on a desktop with a system tray. If FUSE is unavailable, use `./Curbside-1.0.0.AppImage --appimage-extract-and-run`. KDE Plasma is the tested desktop.
+- On Windows, the installer is unsigned by Microsoft Authenticode. We tested installation and the tray panel in Windows 11 using LSW’s QEMU emulator. Verify the release checksum before use.
 - Choose **Collection day** if you know your weekday. Otherwise, open **Help me find my day · offline**, pick your street and, when needed, your block and odd or even side. For example, W6100s covers W6100 through W6199. If unavailable or unclear, call Greenville Public Works at 920-757-7276.
 - One cart means trash. Two carts mean trash and recycling. A question mark means to check your route or calendar. Read the status text for details. Collection stays visible through the end of the day in Central time.
 - Bulk pickup normally runs Thursday for all routes. Buy a sticker for **each item** at Village Hall by **Wednesday noon**. Check the [Village's fees, rules and official calendar](https://www.greenvillewi.gov/department/garbage_and_recycling.php) for eligibility and holiday office hours. This independent reminder cannot book a pickup.
@@ -78,14 +78,11 @@ A manual check runs immediately, even when scheduled checks are paused. It verif
 | KDE Plasma | The package updates without restarting Plasma. The new interface loads at the next login. |
 | Android | Open **Calendar and updates → Allow automatic app updates** and grant Curbside permission if prompted. Android may ask you to tap a notification. The widget updates with the app. |
 
-## Roadmap to 1.0.0
+## Release 1.0.0
 
-The 2027 calendar is confirmed. Curbside remains in preview while we finish release testing.
+The Village’s corrected calendar marks Wednesday, November 24, 2027 for both trash and recycling. Thursday and Friday routes move to November 26 and 27 respectively, both with recycling. Bulk pickup moves to Friday, November 26, with a Wednesday noon deadline.
 
-1. **Calendar verified.** The Village’s corrected calendar marks Wednesday, November 24, 2027 for both trash and recycling. Thursday and Friday routes move to November 26 and 27 respectively, both with recycling. Bulk pickup moves to Friday, November 26, with a Wednesday noon deadline.
-2. **Test the year change.** Check the last 2026 and first 2027 pickups on every edition, including an offline restart after the calendar has synced.
-3. **Confirm reminders.** Check that an 11 PM Central alert sounds once, shows the right carts and leaves the next reminder scheduled.
-4. **Verify upgrades.** Confirm the four editions keep route, theme and sound preferences through an update. Recheck public downloads and recovery after an interrupted download.
+The Friday pickup on January 1 moves to Saturday, January 2. An 11 PM reminder for that pickup runs on Friday evening and shows trash only. Recycling resumes the week of January 6.
 
 [Report a problem or suggest an improvement](https://github.com/seeknknow/curbside/issues) without sharing your street address.
 

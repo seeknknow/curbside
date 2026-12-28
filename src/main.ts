@@ -180,7 +180,7 @@ function refresh(){
  {label:'Carts · day before at '+clockTime(prefs.cartMinute!),type:'checkbox',checked:!!prefs.remind,click:()=>set({remind:!prefs.remind})},
  {label:'Bulk booking · Tuesday at '+clockTime(prefs.bulkMinute!),type:'checkbox',checked:!!prefs.bulk,click:()=>set({bulk:!prefs.bulk})},
  {label:'Edit times and sound',click:showPanel}]},
- {label:'Calendar and updates',submenu:[info(checkLabel()),...calendars.map(c=>link(c.year+' · Village PDF ↗',c.source)),
+ {label:'Calendar and updates',submenu:[info(checkLabel()),...calendars.map(c=>link(c.year+' · Village calendar ↗',c.source)),
  {label:'Update calendar and app automatically',type:'checkbox',enabled:!!key,checked:!!key&&!prefs.offline,click:()=>{status='';set({offline:!prefs.offline});void check()}},
  {label:'Check now',enabled:!!key&&!busy,click:()=>{void check(true)}}]},
  {label:'About Curbside',submenu:[{label:'About and privacy',click:()=>{void dialog.showMessageBox({title:'Curbside',message:'Curbside '+app.getVersion()+' · KennowTech',detail:'Free and open source under MIT. Independent of the Village. No advertising, telemetry or account. Your route, preferences, reminder dates and verified schedules stay on this device. Street lookup works offline. Checks contact KennowTech without a street or route. The server can see your IP address. External links open in your browser.\n\nGreenville Public Works · 920-757-7276'})}},link('Curbside website ↗',host),link('GitHub ↗',repository),link('Support Curbside (optional) ↗',host+'donate/')]} )

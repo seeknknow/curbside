@@ -1,6 +1,7 @@
 import current from './2026.json'
 export type Calendar=typeof current
-export const base=[current]
+import following from './2027.json'
+export const base:Calendar[]=[current,following]
 export const routes=['Wednesday','Thursday','Friday'] as const
 export type Route=typeof routes[number]
 export const add=(d:string,n:number)=>new Date(Date.parse(d)+86400000*n).toISOString().slice(0,10)

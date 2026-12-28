@@ -29,7 +29,7 @@ fun calendar(data:JSONObject):YearPlan {
     return YearPlan(dates("shifted"),dates("recycling"),dates("uncertain")).also{require(it.both.size in 25..27)}
 }
 fun Context.plans():Map<Int,YearPlan> {
-    val result=mutableMapOf(2026 to calendar(JSONObject(asset("2026.json"))))
+    val result=listOf(2026,2027).associateWith { calendar(JSONObject(asset("$it.json"))) }.toMutableMap()
     val updates=prefs.getString("plans",null)?:return result
     runCatching{
         val array=org.json.JSONArray(updates)

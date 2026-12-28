@@ -13,7 +13,7 @@ export function readSigned(raw:string,publicKey:string,min:number):Feed{
  if(!verify(null,Buffer.from(payload),publicKey,Buffer.from(signature,'base64')))throw Error('Untrusted update')
  const data:Feed=JSON.parse(payload)
  if(!Number.isSafeInteger(data.revision)||data.revision<Math.max(1,min)||!/^\d+\.\d+\.\d+$/.test(data.version))throw Error('Invalid revision')
- if(!Array.isArray(data.calendars)||!data.calendars.some(c=>c.year===base[0].year))throw Error('Missing baseline')
+ if(!Array.isArray(data.calendars)||!base.every(year=>data.calendars.some(c=>c.year===year.year)))throw Error('Missing baseline')
  const seen=new Set<number>()
  for(const c of data.calendars){
   if(seen.has(c.year)||!Number.isInteger(c.year)||!c.source.startsWith('https://www.greenvillewi.gov/')||!/^([a-f0-9]{64})$/.test(c.hash))throw Error('Invalid calendar')

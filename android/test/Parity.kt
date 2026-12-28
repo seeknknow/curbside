@@ -4,7 +4,7 @@ import java.time.LocalDate
 
 fun main(){
     fun dates()=readln().split(",").toSet()
-    val plans=mapOf(2026 to YearPlan(dates(),dates(),dates()))
+    val plans=listOf(2026,2027).associateWith { YearPlan(dates(),dates(),dates()) }
     var count=0
     generateSequence(::readLine).forEach { line ->
         val (day,date,expected)=line.split('|')
@@ -16,7 +16,15 @@ fun main(){
         check(actual==expected){"$day $date $expected vs $actual"}
         count++
     }
-    check(count==1098)
+    check(count==2193)
+    val jan2=LocalDate.parse("2027-01-02")
+    val eve=trigger(jan2,1380)
+    val friday=pickups(plans,"Friday",eve)
+    check(friday.first().date==jan2 && friday.first().recycling==false)
+    check(friday[1].date==LocalDate.parse("2027-01-08") && friday[1].recycling==true)
+    check(reminderState(jan2,1380,eve,null)==ReminderState.DUE)
+    check(reminderState(jan2,1380,eve,jan2.toString())==ReminderState.SKIP)
+    check(trigger(friday[1].date,1380)>eve)
     check(clock(1380)=="11:00 PM")
     check(trigger(LocalDate.parse("2026-12-31"),1380).toInstant().toString()=="2026-12-31T05:00:00Z")
     val day=LocalDate.parse("2026-12-31")

@@ -1,19 +1,20 @@
 import {execFileSync} from 'node:child_process'
 import {mkdirSync,cpSync,mkdtempSync,readdirSync} from 'node:fs'
 import {resolve} from 'node:path'
+import {version} from '../package.json'
 import {sounds} from './sounds'
 import {icon} from './icons'
 const {JAVA_HOME:j,KOTLIN_HOME:k,ANDROID_JAR:jar,BUILD_TOOLS:b,ANDROID_KEYSTORE:keystore,ANDROID_PASS_FILE:pass}=process.env
 if(!j||!k||!jar||!b||!keystore||!pass)throw Error('See android/README.md for build inputs')
 const run=(cmd:string,args:string[],cwd=process.cwd())=>execFileSync(cmd,args,{cwd,stdio:'inherit'})
 mkdirSync('dist',{recursive:true})
-const d=mkdtempSync(resolve('dist/android-')),apk=resolve('dist/Curbside-0.1.10.apk')
+const d=mkdtempSync(resolve('dist/android-')),apk=resolve('dist/Curbside-'+version+'.apk')
 console.log(d)
 cpSync('android/res',d+'/res',{recursive:true})
 for(const path of ['/assets','/res/raw','/res/drawable-nodpi','/classes','/dex'])mkdirSync(d+path)
 sounds(d+'/res/raw')
 for(const name of ['trash','both','unknown','choose'])await Bun.write(d+'/res/drawable-nodpi/'+name+'.png',icon(name,192))
-for(const name of ['src/streets.json','src/2026.json','release.pub'])cpSync(name,d+'/assets/'+name.split('/').pop())
+for(const name of ['src/streets.json','src/2026.json','src/2027.json','release.pub'])cpSync(name,d+'/assets/'+name.split('/').pop())
 run(b+'/aapt2',['compile','--dir',d+'/res','-o',d+'/res.zip'])
 run(b+'/aapt2',['link','-I',jar,'--manifest','android/AndroidManifest.xml','--java',d+'/java','-A',d+'/assets','-o',d+'/app.apk',d+'/res.zip'])
 run(j+'/bin/javac',['--release','8','-d',d+'/classes',d+'/java/com/kennowtech/curbside/R.java'])

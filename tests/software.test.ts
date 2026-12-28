@@ -58,6 +58,9 @@ test('U4 · Windows installer requires matching metadata and actual bytes before
   await expect(check()).rejects.toThrow()
   expect(downloadUpdate).not.toHaveBeenCalled()
   asset.url='Curbside Setup 1.0.0.exe'
+  downloadUpdate.mockRejectedValueOnce(new Error('interrupted'))
+  await expect(check()).rejects.toThrow('interrupted')
+  expect(quitAndInstall).not.toHaveBeenCalled()
   await Bun.write(exe,'wrong')
   await expect(check()).rejects.toThrow()
   expect(quitAndInstall).not.toHaveBeenCalled()
