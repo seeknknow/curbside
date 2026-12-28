@@ -6,13 +6,32 @@ I have the Village calendar stuck to my refrigerator with a magnet. At 11 PM, my
 
 I spend most of my time on my PC or my phone, so I put the answer there. I built Curbside for my own household in Greenville, Wisconsin. I hope you find it useful too.
 
-**[Download Curbside](https://kennowtech.com/curbside/) · [Installation guide](INSTALL.md) · [Contribute](CONTRIBUTING.md) · [Questions](mailto:curbside@kennowtech.com)**
+## Download Curbside 0.1.5
+
+| Your device | Direct download | Before installing |
+| --- | --- | --- |
+| Android 13+ | [Android app and widget · APK](https://github.com/seeknknow/curbside/releases/download/v0.1.5/Curbside-0.1.5.apk) | Developer-signed, outside Google Play |
+| Windows x64 | [Windows installer · EXE](https://github.com/seeknknow/curbside/releases/download/v0.1.5/Curbside.Setup.0.1.5.exe) | Unsigned preview, untested on Windows |
+| KDE Plasma 6 | [Native widget · Plasmoid](https://github.com/seeknknow/curbside/releases/download/v0.1.5/com.kennowtech.curbside-0.1.5.plasmoid) | Requires Node.js 22+ |
+| Linux x64 | [Desktop app · AppImage](https://github.com/seeknknow/curbside/releases/download/v0.1.5/Curbside-0.1.5.AppImage) | Needs a system tray |
+
+[Setup and removal](INSTALL.md) · [Checksums](https://github.com/seeknknow/curbside/releases/download/v0.1.5/SHA256SUMS) · [All releases](https://github.com/seeknknow/curbside/releases) · [KennowTech downloads](https://kennowtech.com/curbside/) · [Contribute](CONTRIBUTING.md)
+
+The same [signed calendar](calendar/feed.json) serves all four editions. Leave calendar checks enabled to receive verified dates without reinstalling. Offline devices keep their saved schedule.
 
 > **Public preview 0.1.5.** Bundled dates end December 31, 2026. No verified 2027 calendar is included. If dates run out, use the [Village’s official page](https://www.greenvillewi.gov/department/garbage_and_recycling.php) until an updated calendar arrives. Independent of the Village and provided as is without warranty. Alerts may be late or missed. Confirm your route, holiday changes, fees and booking deadlines directly with Public Works.
 
 KennowTech provides Curbside free of charge and without obligation. The software is fully open source under the MIT license. Fork it for your own community. Ideas, corrections and improvements are welcome.
 
 [KennowTech](https://kennowtech.com/) is a local small business in Greenville, Wisconsin. We offer computer repair, help and training, and we love simply geeking out over technology.
+
+## See Curbside in action
+
+| Desktop tray app on Linux | Native KDE Plasma widget |
+| --- | --- |
+| ![Desktop flyout with Wednesday trash, bulk booking and reminder settings](docs/screenshots/desktop.png) | ![Plasma popup with Thursday trash and the bulk booking deadline](docs/screenshots/plasma.png) |
+
+These screenshots show sample dates and two different routes. Choose your own normal weekday during setup.
 
 ## Try the Android preview
 
@@ -49,6 +68,8 @@ Install Bun, then run `bun install --frozen-lockfile`, `bun run build`, `bun tes
 For a fork, replace the source URLs, geography, timezone, weekly rules, contact details, branding, application ID, public verification key and both update endpoints. Review rights for your community's data separately. The MIT license covers our software. We do not redistribute the Village PDF. A macOS menu-bar edition remains a future target.
 
 ## Calendar maintenance
+
+The [live feed](https://kennowtech.com/curbside/feed.json) and [repository mirror](calendar/feed.json) contain signed calendar data. Published release assets remain snapshots. The watcher compares the official PDF with the latest signed revision. A changed PDF triggers a separate review of both pages. For a 2027 calendar-only update, `bun tools/calendar-update.ts PRIVATE_KEY_PATH` compares the extracted candidate with an independently verified review in `scratch/2027.review.json` and checks the PDF hash. It stages a new signed feed without changing software versions. Keep keys outside the repository. Publish only after checking the source and tests, then verify both mirrors.
 
 1. Run `bun tools/zones.ts` to regenerate the aggregate street index. Review changed routes and test ambiguous blocks before packaging.
 2. Run `bun tools/watch.ts` daily with Poppler and Tesseract available. New PDF bytes, missing links, missing years or changed bulk wording require review. The layout reader expects the Greenville 2026 grid. It groups marked days by service week, checks cadence and compares holiday moves with the number of Friday bulk exceptions in the scanned text.
