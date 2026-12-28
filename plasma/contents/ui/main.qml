@@ -43,7 +43,10 @@ PlasmoidItem {
     }
     function sync() {
         if (checking) return
-        if (Plasmoid.configuration.autoCalendar) reader.connectSource(command + " --sync")
+        const cfg = Plasmoid.configuration
+        if (cfg.autoCalendar || cfg.autoSoftware)
+            reader.connectSource(command + " --sync" + (cfg.autoCalendar ? "" : " --skip-calendar") +
+                (cfg.autoSoftware ? " --install-software" : ""))
     }
     property string audioStatus: ""
     readonly property var soundKeys: Object.keys(Alarm.tones)
@@ -120,6 +123,7 @@ PlasmoidItem {
             }
         }
     }
+    Notifications.Notification { id: releaseNotice; eventId: "notification"; title: "Curbside update"; iconName: "system-software-update"; autoDelete: false }
     Notifications.Notification { id: carts; eventId: "notification"; title: "Curbside"; iconName: "user-trash"; autoDelete: false }
     Notifications.Notification { id: booking; eventId: "notification"; title: "Curbside · Bulk pickup"; iconName: "view-calendar"; autoDelete: false }
     Support.DataSource {
@@ -134,7 +138,7 @@ PlasmoidItem {
                     root.updateMessage = result.failed ? "Couldn’t verify updates. Try again." :
                         result.softwareFailed ? "Widget update failed. Try again." :
                         result.installed !== Alarm.version ? "Installed " + result.installed + " · loads at next login" :
-                        "Up to date · " + result.installed
+                        result.available ? "" : "Up to date · " + result.installed
                 } catch (err) { root.updateMessage = "Couldn’t check for updates." }
             }
             if (source !== root.command) { root.refresh(); return }
@@ -142,6 +146,12 @@ PlasmoidItem {
                 const value = JSON.parse(data.stdout)
                 if (!value.days || !value.today) throw Error("Missing dates")
                 root.report = value
+                if (value.available && !Plasmoid.configuration.autoSoftware &&
+                    Plasmoid.configuration.notifiedVersion !== value.available) {
+                    Plasmoid.configuration.notifiedVersion = value.available
+                    releaseNotice.text = "Curbside " + value.available + " is available. Open the widget for the GitHub release."
+                    releaseNotice.sendEvent()
+                }
                 root.error = false
                 root.remind()
             } catch (e) {
@@ -208,6 +218,11 @@ PlasmoidItem {
                 Accessible.name: "Reminders and calendar"
                 onClicked: { info.checked = false; settings.visible = !settings.visible }
             }
+        }
+        PC.Button {
+            visible: !!root.report && !!root.report.available
+            text: "View " + (root.report && root.report.available || "") + " on GitHub ↗"
+            onClicked: Qt.openUrlExternally("https://github.com/seeknknow/curbside/releases")
         }
         PC.Label {
             visible: root.updateMessage.length > 0
@@ -388,9 +403,14 @@ PlasmoidItem {
                 text: root.audioStatus || (Plasmoid.configuration.alertSound === "custom" ? Plasmoid.configuration.audioFile.split("/").pop() : "")
             }
             PC.CheckBox {
-                text: "Update widget and calendar automatically"
+                text: "Update calendar automatically"
                 checked: Plasmoid.configuration.autoCalendar
-                onToggled: { Plasmoid.configuration.autoCalendar = checked; if (checked) root.sync() }
+                onToggled: { Plasmoid.configuration.autoCalendar = checked; root.sync() }
+            }
+            PC.CheckBox {
+                text: "Install widget updates automatically"
+                checked: Plasmoid.configuration.autoSoftware
+                onToggled: { Plasmoid.configuration.autoSoftware = checked; root.sync() }
             }
             PC.Label {
                 Layout.fillWidth: true

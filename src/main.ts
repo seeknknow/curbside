@@ -24,7 +24,7 @@ function colors(){
 import {join} from 'node:path'
 import {readFileSync,writeFileSync,renameSync} from 'node:fs'
 import {base,local,schedule,describe,label,routes,add,type Route} from './schedule'
-import {host,key,readSigned,program} from './updates'
+import {host,key,readSigned,program,newer,releases,updatePlan} from './updates'
 import streets from './streets.json'
 const village='https://www.greenvillewi.gov/department/garbage_and_recycling.php'
 const file=(name:string)=>join(app.getPath('userData'),name)
@@ -35,7 +35,7 @@ function save(name:string,data:string){
 const themes=['system','light','dark'] as const
 type Theme=typeof themes[number]
 const themeNames={system:'Follow system',light:'Light',dark:'Dark'}
-let prefs:{cartMinute?:number,bulkMinute?:number,tone?:keyof typeof tones,audioFile?:string,theme?:Theme,day?:Route,remind?:boolean,bulk?:boolean,offline?:boolean,last?:string,lastBulk?:string}={}
+let prefs:{autoSoftware?:boolean,notified?:string,cartMinute?:number,bulkMinute?:number,tone?:keyof typeof tones,audioFile?:string,theme?:Theme,day?:Route,remind?:boolean,bulk?:boolean,offline?:boolean,last?:string,lastBulk?:string}={}
 try{prefs=JSON.parse(readFileSync(file('preferences.json'),'utf8'))||{}}catch{}
 if(typeof prefs.offline!=='boolean')prefs.offline=false
 if(!routes.includes(prefs.day!))delete prefs.day
@@ -54,8 +54,15 @@ function set(change:Partial<typeof prefs>){
  refresh()
 }
 let calendars=base,revision=0
-let status=''
-const checkLabel=()=>updateLabel(!!key,!!prefs.offline,busy,status)
+let status='',available=''
+const policy=(manual=false)=>updatePlan(!prefs.offline,prefs.autoSoftware===true,manual)
+function toggleUpdate(software:boolean){
+ status=''
+ if(software){install=undefined;set({autoSoftware:!policy().install})}
+ else set({offline:!prefs.offline})
+ void check()
+}
+const checkLabel=()=>updateLabel(!!key,!policy().check,busy,status)
 let install:(()=>void)|undefined,busy=false
 function accept(raw:string){
  const verified=readSigned(raw,key,revision)
@@ -64,25 +71,36 @@ function accept(raw:string){
  return verified
 }
 async function check(manual=false){
- if(!key||(!manual&&prefs.offline)||busy)return
- if(install){if(manual)install();return}
+ if(!key||!policy(manual).check||busy)return
+ if(install)return
  busy=true
  sendPanel()
  try{
   const response=await fetch(host+'feed.json',{redirect:'error',signal:AbortSignal.timeout(15000)})
   if(!response.ok)throw Error()
   const raw=await response.text()
-  const feed=accept(raw)
-  save('feed.json',raw)
-  status='Up to date · calendar revision '+revision
-  if(app.isPackaged&&!install){
-   try{install=await program(feed,app.getVersion(),()=>manual||!prefs.offline)}
-   catch{status='Calendar verified · app update failed, will retry'}
+  const plan=policy(manual)
+  if(!plan.check)return
+  const feed=plan.dates?accept(raw):readSigned(raw,key,revision)
+  const hasUpdate=newer(feed.version,app.getVersion())
+  if(plan.dates)save('feed.json',raw)
+  available=hasUpdate?feed.version:''
+  status=hasUpdate?'Curbside '+available+' available':plan.dates?'Up to date · calendar revision '+revision:'Software up to date'
+  if(hasUpdate&&!plan.install&&prefs.notified!==available){
+   if(!manual&&Notification.isSupported()){
+    const note=new Notification({title:status,body:'View the official release on GitHub.'})
+    note.on('click',()=>void shell.openExternal(releases))
+    note.show()
+   }
+   set({notified:available})
+  }
+  if(hasUpdate&&plan.install&&app.isPackaged&&!install){
+   try{install=await program(feed,app.getVersion(),()=>policy().install)}
+   catch{status='App update failed · see GitHub releases'}
    if(install){
-    if(manual){install();return}
     status='Verified '+feed.version+' · restarting when idle'
     const timer=setInterval(()=>{
-     if(prefs.offline){clearInterval(timer);install=undefined;return}
+     if(!policy().install||!install){clearInterval(timer);return}
      if(!panel?.isVisible()&&install){clearInterval(timer);install()}
     },60000)
    }
@@ -181,10 +199,12 @@ function refresh(){
  {label:'Bulk booking · Tuesday at '+clockTime(prefs.bulkMinute!),type:'checkbox',checked:!!prefs.bulk,click:()=>set({bulk:!prefs.bulk})},
  {label:'Edit times and sound',click:showPanel}]},
  {label:'Calendar and updates',submenu:[info(checkLabel()),...calendars.map(c=>link(c.year+' · Village calendar ↗',c.source)),
- {label:'Update calendar and app automatically',type:'checkbox',enabled:!!key,checked:!!key&&!prefs.offline,click:()=>{status='';set({offline:!prefs.offline});void check()}},
+ {label:'Update calendar automatically',type:'checkbox',enabled:!!key,checked:!prefs.offline,click:()=>toggleUpdate(false)},
+ {label:'Install software automatically',type:'checkbox',enabled:!!key,checked:policy().install,click:()=>toggleUpdate(true)},
+ link(available?'View '+available+' on GitHub ↗':'GitHub releases ↗',releases),
  {label:'Check now',enabled:!!key&&!busy,click:()=>{void check(true)}}]},
  {label:'About Curbside',submenu:[{label:'About and privacy',click:()=>{void dialog.showMessageBox({title:'Curbside',message:'Curbside '+app.getVersion()+' · KennowTech',detail:'Free and open source under MIT. Independent of the Village. No advertising, telemetry or account. Your route, preferences, reminder dates and verified schedules stay on this device. Street lookup works offline. Checks contact KennowTech without a street or route. The server can see your IP address. External links open in your browser.\n\nGreenville Public Works · 920-757-7276'})}},link('Curbside website ↗',host),link('GitHub ↗',repository),link('Support Curbside (optional) ↗',host+'donate/')]} )
- if(install)items.push({label:'Restart to install verified update',click:install})
+ if(install)items.push({label:'Restart to install verified update',click:()=>{if(policy().install)install?.()}})
  items.push(sep,{label:'Quit Curbside',click:()=>app.quit()})
  const id=JSON.stringify(items)
  if(id!==signature){
@@ -219,7 +239,7 @@ function sendPanel(){
  const bulk=schedule('Thursday',now,calendars)
  const open=bulk.find(row=>!row.closed)
  panel.webContents.send('state',{
-  version:app.getVersion(),busy,status:checkLabel(),ready:!!install,canCheck:!!key,day:prefs.day,streets,routes,theme:prefs.theme,themeNames,palette:prefs.theme==='system'?colors():{},
+  version:app.getVersion(),busy,available,calendar:!prefs.offline,software:policy().install,status:checkLabel(),ready:!!install,canCheck:!!key,day:prefs.day,streets,routes,theme:prefs.theme,themeNames,palette:prefs.theme==='system'?colors():{},
   scene:!prefs.day?'choose':!pickup||pickup.recycling===null?'unknown':pickup.recycling?'both':'trash',
   title:pickup?.carts??(prefs.day?'Waiting for new dates':'Pick your usual day'),
   when:pickup?describe(pickup,now.date)+' · by 5 AM':prefs.day?'No verified pickup yet. Check the Village calendar.':'Select your regular weekday or find it below.',
@@ -288,6 +308,9 @@ app.on('activate',showPanel)
 ipcMain.on('action',(event,value)=>{
  if(event.sender!==panel?.webContents)return
  if(value==='check-now')void check(true)
+ else if(value==='restart'&&policy().install)install?.()
+ else if(value==='releases')void shell.openExternal(releases)
+ else if(value==='toggle-calendar'||value==='toggle-software')toggleUpdate(value==='toggle-software')
  else if(routes.includes(value))choose(value)
  else if(themes.includes(value))changeTheme(value)
  else if(value==='carts')set({remind:!prefs.remind})
@@ -315,7 +338,10 @@ else app.whenReady().then(()=>{
  if(kde)watchFile(paletteFile,{interval:1500,persistent:false},()=>sendPanel())
  app.dock?.hide()
  app.setAppUserModelId('com.kennowtech.curbside')
- if(key)try{accept(readFileSync(file('feed.json'),'utf8'))}catch{}
+ if(key)try{
+  const saved=accept(readFileSync(file('feed.json'),'utf8'))
+  if(newer(saved.version,app.getVersion()))available=saved.version
+ }catch{}
  tray=new Tray(join(app.getAppPath(),'out','choose.png'))
  tray.on('click',()=>panel?.isVisible()?panel.hide():showPanel())
  refresh()

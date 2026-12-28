@@ -29,10 +29,16 @@ class CheckUpdates:Activity(){
         title="Curbside · "+appVersion
         val status=TextView(this).apply{setPadding(36,32,36,32);text="Checking for updates…"}
         val close=Button(this).apply{text="Close";setOnClickListener{finish()}}
-        setContentView(LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;addView(status);addView(close)})
+        val release=Button(this).apply{
+            text="View GitHub release";visibility=View.GONE
+            setOnClickListener{runCatching{startActivity(releaseIntent())}}
+        }
+        setContentView(LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;addView(status);addView(release);addView(close)})
         Thread{
             val result=applicationContext.manualCheck()
-            runOnUiThread{if(!isDestroyed)status.text=result}
+            runOnUiThread{if(!isDestroyed){status.text=result
+                if(availableVersion()!=null)release.visibility=View.VISIBLE
+            }}
         }.start()
     }
 }
@@ -132,7 +138,7 @@ class Main:Activity(){
             isChecked=prefs.getBoolean(key,default)
             setOnCheckedChangeListener{_,enabled->
                 prefs.edit().putBoolean(key,enabled).apply()
-                if(key=="auto")autoSync()
+                if(key=="auto"||key=="autoSoftware")autoSync()
                 else if(enabled&&!nm.areNotificationsEnabled())requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS),3)
                 render()
             }
@@ -271,7 +277,12 @@ class Main:Activity(){
         }
         body.block{
             label("Calendar and updates",17,ink,true)
-            toggle("Automatic app and calendar updates","auto",true)
+            toggle("Update calendar automatically","auto",true)
+            toggle("Install app updates automatically","autoSoftware")
+            label("Checks show new releases. Turn both switches off for manual checks only.")
+            availableVersion()?.let { version ->
+                button("View $version on GitHub"){runCatching{startActivity(releaseIntent())}.onFailure{message(releases)}}
+            }
             label("Dates through "+s.coverage+" · "+if(prefs.contains("revision"))"Signed revision "+prefs.getInt("revision",0) else "Bundled calendar")
             if(checkStatus.isNotEmpty())label(checkStatus)
             button("Check for updates"){
@@ -282,9 +293,9 @@ class Main:Activity(){
                     runOnUiThread{if(!isDestroyed){checkStatus=result;render()}}
                 }.start()
             }
-            if(prefs.getBoolean("auto",true)||checkStatus.isNotEmpty()){
+            if(policy().install){
                 if(!packageManager.canRequestPackageInstalls()){
-                    button("Allow automatic app updates"){
+                    button("Allow installs in Android settings"){
                         runCatching{startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,Uri.parse("package:"+packageName)))}
                             .onFailure{message("Install permission unavailable")}
                     }

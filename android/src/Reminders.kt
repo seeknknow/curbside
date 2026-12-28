@@ -61,6 +61,9 @@ fun Context.drawWidgets(s:Summary){
     v.setTextViewText(R.id.version,"ⓘ "+appVersion)
     v.setTextColor(R.id.version,ink)
     v.setTextColor(R.id.update,ink)
+    val available=availableVersion()
+    v.setTextViewText(R.id.update,if(available==null)"↻" else "⬇")
+    v.setContentDescription(R.id.update,if(available==null)"Check for updates" else "Version $available available. View release details.")
     v.setOnClickPendingIntent(R.id.update,PendingIntent.getActivity(this,20,Intent(this,CheckUpdates::class.java),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
     v.setContentDescription(R.id.about,"About Curbside "+appVersion)

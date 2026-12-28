@@ -3,6 +3,12 @@ package com.kennowtech.curbside
 import java.time.LocalDate
 
 fun main(){
+    for(calendar in listOf(false,true))for(software in listOf(false,true))for(manual in listOf(false,true)){
+        val policy=UpdatePolicy(calendar,software,manual)
+        check(policy.check==(calendar||software||manual))
+        check(policy.dates==(calendar||manual))
+        check(policy.install==(software&&!manual))
+    }
     fun dates()=readln().split(",").toSet()
     val plans=listOf(2026,2027).associateWith { YearPlan(dates(),dates(),dates()) }
     var count=0

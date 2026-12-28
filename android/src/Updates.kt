@@ -10,6 +10,11 @@ import java.security.MessageDigest
 import java.util.Base64
 import javax.net.ssl.HttpsURLConnection
 
+const val releases="https://github.com/seeknknow/curbside/releases"
+fun Context.availableVersion()=prefs.getString("androidVersion","").orEmpty().takeIf{
+    it.isNotEmpty() && runCatching{newerVersion(it,appVersion)}.getOrDefault(false)
+}
+fun Context.releaseIntent()=Intent(Intent.ACTION_VIEW,android.net.Uri.parse(releases))
 private val updateLock=Any()
 val Context.appVersion:String get()=packageManager.getPackageInfo(packageName,0).versionName!!
 fun newerVersion(candidate:String,current:String):Boolean{
@@ -41,7 +46,7 @@ class InstallResult:BroadcastReceiver(){
                 c.updateStatus("Tap to confirm the update in Android.",action)
             }
             PackageInstaller.STATUS_SUCCESS->c.updateStatus("")
-            else->c.updateStatus("Update deferred. Tap Check now to retry.")
+            else->c.updateStatus("Update deferred. See GitHub releases or wait for the next automatic check.")
         }
     }
 }
@@ -51,7 +56,12 @@ fun Context.updateSoftware(version:String,expected:String,manual:Boolean=false)=
         updateStatus("")
         return@synchronized
     }
-    if(!manual&&!prefs.getBoolean("auto",true))return@synchronized
+    if(!policy(manual).install){
+        val fresh=prefs.getString("notifiedVersion","")!=version
+        updateStatus("Curbside $version is available.",if(fresh&&!manual)releaseIntent() else null)
+        prefs.edit().putString("notifiedVersion",version).apply()
+        return@synchronized
+    }
     if(!packageManager.canRequestPackageInstalls()){
         updateStatus("Allow Curbside updates in Android settings.",Intent(this,Main::class.java))
         return@synchronized
@@ -85,7 +95,7 @@ fun Context.updateSoftware(version:String,expected:String,manual:Boolean=false)=
         val next=requireNotNull(packageManager.getPackageArchiveInfo(file.path,flags))
         require(next.packageName==packageName && next.versionName==version && next.longVersionCode>old.longVersionCode)
         require(next.signingInfo!!.apkContentsSigners.contentEquals(old.signingInfo!!.apkContentsSigners))
-        if(!manual&&!prefs.getBoolean("auto",true))return@synchronized
+        if(!policy(manual).install)return@synchronized
         val installer=packageManager.packageInstaller
         val params=PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL)
         params.setAppPackageName(packageName)
@@ -100,6 +110,7 @@ fun Context.updateSoftware(version:String,expected:String,manual:Boolean=false)=
                 }
                 val result=PendingIntent.getBroadcast(this,id,Intent(this,InstallResult::class.java),PendingIntent.FLAG_MUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
                 updateStatus("Verified "+version+" · waiting for Android")
+                check(policy(manual).install)
                 session.commit(result.intentSender)
             }
         }catch(e:Exception){installer.abandonSession(id);throw e}

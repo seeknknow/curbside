@@ -65,6 +65,10 @@ export async function appImage(feed:Feed,path:string,enabled:()=>boolean){
   return false
  }finally{await rm(dir,{recursive:true,force:true})}
 }
+export const releases='https://github.com/seeknknow/curbside/releases'
+export function updatePlan(calendar:boolean,software:boolean,manual:boolean){
+ return {check:manual||calendar||software,dates:manual||calendar,install:!manual&&software===true}
+}
 export async function program(feed:Feed,current:string,enabled:()=>boolean){
  if(!newer(feed.version,current)||!enabled())return
  if(process.platform==='linux'&&process.env.APPIMAGE){

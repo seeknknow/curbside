@@ -51,6 +51,7 @@ class Summary(context:Context,val now:ZonedDateTime=ZonedDateTime.now(central)){
     val book=booking?.let{(if(it==bulk.firstOrNull())"Book by noon " else "For "+it.date.shortDate()+", book by noon ")+it.deadline.toLocalDate().shortDate()}?:"No open booking dates"
     val coverage=years.keys.max()
 }
+fun Context.policy(manual:Boolean=false)=UpdatePolicy(prefs.getBoolean("auto",true),prefs.getBoolean("autoSoftware",false),manual)
 fun Context.checkFeed(manual:Boolean=false):Boolean=synchronized(Sync::class.java){runCatching{
     val conn=URL(site+"feed.json").openConnection() as HttpsURLConnection
     val raw=try{
@@ -77,21 +78,25 @@ fun Context.checkFeed(manual:Boolean=false):Boolean=synchronized(Sync::class.jav
     repeat(calendars.length()){calendar(calendars.getJSONObject(it))}
     val version=data.optString("androidVersion","")
     require(version.isEmpty()||version.matches(Regex("[0-9]+[.][0-9]+[.][0-9]+")))
-    prefs.edit().putString("plans",calendars.toString()).putInt("revision",rev).putString("androidVersion",version).commit()
+    val mode=policy(manual)
+    if(!mode.check)return@synchronized false
+    val edit=prefs.edit().putString("androidVersion",version)
+    if(mode.dates)edit.putString("plans",calendars.toString()).putInt("revision",rev)
+    check(edit.commit())
     runCatching{updateSoftware(version,data.optJSONObject("files")?.optString("android").orEmpty(),manual)}
         .onFailure{updateStatus("App update failed. Your installed version is unchanged.")}
     true
 }.getOrDefault(false)}
 fun Context.autoSync(){
     val jobs=getSystemService(JobScheduler::class.java)!!
-    if(!prefs.getBoolean("auto",true)){jobs.cancel(72);return}
+    if(!policy().check){jobs.cancel(72);return}
     if(jobs.getPendingJob(72)==null)runCatching{jobs.schedule(JobInfo.Builder(72,ComponentName(this,Sync::class.java)).setPersisted(true)
         .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).setPeriodic(86400000L).build())}
 }
 class Sync:JobService(){
     override fun onStartJob(p:JobParameters):Boolean{
         Thread{
-            if(prefs.getBoolean("auto",true)&&checkFeed())refresh(false)
+            if(policy().check&&checkFeed())refresh(false)
             jobFinished(p,false)
         }.start()
         return true

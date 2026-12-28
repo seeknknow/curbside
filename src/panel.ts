@@ -115,13 +115,31 @@ window.addEventListener('DOMContentLoaded',()=>{
  const theme=el(appearance,'select')
  theme.onchange=()=>send(theme.value)
  const update=el(main,'button','Check for updates')
- update.onclick=()=>send('check-now')
+ const release=el(main,'button','View GitHub release ↗')
+ release.onclick=()=>send('releases')
+ const settings=el(main,'details')
+ el(settings,'summary','Update settings')
+ function toggle(title:string,action:string){
+  const label=el(settings,'label'),box=el(label,'input')
+  box.type='checkbox'
+  box.onchange=()=>send(action)
+  label.append(' '+title)
+  return box
+ }
+ const calendar=toggle('Update calendar automatically','toggle-calendar')
+ const software=toggle('Install software automatically','toggle-software')
+ el(settings,'p','Otherwise, checks show a link to the release. Turn both off for manual checks only.')
  const notice=el(main,'div')
  notice.setAttribute('role','status')
  const foot=el(main,'footer','Central time · Greenville, WI · ')
  const support=el(foot,'button','Optional support ↗')
  support.onclick=()=>send('support')
  ipcRenderer.on('state',(_,s)=>{
+  update.onclick=()=>send(s.ready?'restart':'check-now')
+  calendar.checked=s.calendar
+  software.checked=s.software
+  release.hidden=!s.available
+  release.textContent='View '+s.available+' on GitHub ↗'
   update.disabled=s.busy||!s.canCheck
   update.textContent=s.ready?'Restart to install':s.busy?'Checking…':'Check for updates'
   notice.setAttribute('aria-live','polite')

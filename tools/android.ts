@@ -5,7 +5,8 @@ import {version} from '../package.json'
 import {sounds} from './sounds'
 import {icon} from './icons'
 const {JAVA_HOME:j,KOTLIN_HOME:k,ANDROID_JAR:jar,BUILD_TOOLS:b,ANDROID_KEYSTORE:keystore,ANDROID_PASS_FILE:pass}=process.env
-if(!j||!k||!jar||!b||!keystore||!pass)throw Error('See android/README.md for build inputs')
+const unsigned=Bun.argv.includes('--unsigned')
+if(!j||!k||!jar||!b||(!unsigned&&(!keystore||!pass)))throw Error('See android/README.md for build inputs')
 const run=(cmd:string,args:string[],cwd=process.cwd())=>execFileSync(cmd,args,{cwd,stdio:'inherit'})
 mkdirSync('dist',{recursive:true})
 const d=mkdtempSync(resolve('dist/android-')),apk=resolve('dist/Curbside-'+version+'.apk')
@@ -23,5 +24,11 @@ run(j+'/bin/jar',['uf',d+'/code.jar','-C',d+'/classes','.'])
 run(b+'/d8',['--min-api','33','--lib',jar,'--output',d+'/dex',d+'/code.jar',k+'/lib/kotlin-stdlib.jar'])
 run('zip',['-q',d+'/app.apk',...readdirSync(d+'/dex').filter(n=>n.endsWith('.dex'))],d+'/dex')
 run(b+'/zipalign',['-f','4',d+'/app.apk',d+'/aligned.apk'])
+if(unsigned){
+ const output=apk.replace(/\.apk$/,'.unsigned.apk')
+ cpSync(d+'/aligned.apk',output)
+ console.log('Unsigned build for inspection only:',output)
+}else if(keystore&&pass){
 run(b+'/apksigner',['sign','--ks',keystore,'--ks-pass','file:'+pass,'--out',apk,d+'/aligned.apk'])
 run(b+'/apksigner',['verify','--verbose',apk])
+}
