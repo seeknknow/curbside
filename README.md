@@ -37,11 +37,11 @@ KennowTech provides Curbside free of charge and without obligation. The software
 
 ## See Curbside in action
 
-**Curbside 1.0.1 screenshots** · Select any image to see it full size. These examples use Wednesday and Thursday routes.
+**Android 1.0.2 and desktop 1.0.1 screenshots** · Select any image to see it full size. These examples use Wednesday and Thursday routes.
 
 | Android app | Home screen widget |
 | --- | --- |
-| ![Pixel app showing About, Thursday trash and an 11 PM reminder](docs/screenshots/1.0.1/android.png) | ![Tap the carts for About or the arrow to check for updates](docs/screenshots/1.0.1/widget.png) |
+| ![Pixel app showing About, Thursday trash and an 11 PM reminder](docs/screenshots/1.0.2/android.png) | ![Tap the carts for About or the arrow to check for updates](docs/screenshots/1.0.2/widget.png) |
 
 **Linux tray**
 
@@ -55,7 +55,7 @@ KennowTech provides Curbside free of charge and without obligation. The software
 
 ![Light theme in Windows 11](docs/screenshots/1.0.1/windows.png)
 
-The Windows screenshot was captured in Windows 11 using LSW. See the [website gallery](https://apps.kennowtech.com/curbside/#screenshots) or open a close-up of [Android About](docs/screenshots/1.0.1/android-about.png), [Android calendar and software update settings](docs/screenshots/1.0.1/updates.png), [desktop About](docs/screenshots/1.0.1/desktop-about.png) or [Plasma About](docs/screenshots/1.0.1/plasma-about.png).
+The Windows screenshot was captured in Windows 11 using LSW. See the [website gallery](https://apps.kennowtech.com/curbside/#screenshots) or open a close-up of [Android About](docs/screenshots/1.0.2/android-about.png), [Android calendar and software update settings](docs/screenshots/1.0.2/updates.png), [desktop About](docs/screenshots/1.0.1/desktop-about.png) or [Plasma About](docs/screenshots/1.0.1/plasma-about.png).
 
 ## Android app and widget
 
