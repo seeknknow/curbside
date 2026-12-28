@@ -6,7 +6,7 @@ import {pipeline} from 'node:stream/promises'
 import {base,type Calendar} from './schedule'
 // Release builds inject the public verification key. Development builds remain offline.
 export const key=process.env.CURBSIDE_PUBLIC_KEY || ''
-export const host='https://kennowtech.com/curbside/'
+export const host='https://apps.kennowtech.com/curbside/'
 export type Feed={revision:number, calendars:Calendar[],version:string,files:Record<string,string>}
 export function readSigned(raw:string,publicKey:string,min:number):Feed{
  const {payload,signature}=JSON.parse(raw)

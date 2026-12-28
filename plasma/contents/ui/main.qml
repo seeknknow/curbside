@@ -33,7 +33,16 @@ PlasmoidItem {
     toolTipMainText: "Curbside · " + title
     toolTipSubText: detail + "\n" + bulkText
     function refresh() { reader.connectSource(command) }
+    property bool checking: false
+    property string updateMessage: ""
+    function checkNow() {
+        if (checking) return
+        checking = true
+        updateMessage = "Checking for updates…"
+        reader.connectSource(command + " --check-now")
+    }
     function sync() {
+        if (checking) return
         if (Plasmoid.configuration.autoCalendar) reader.connectSource(command + " --sync")
     }
     property string audioStatus: ""
@@ -118,6 +127,16 @@ PlasmoidItem {
         engine: "executable"
         onNewData: (source, data) => {
             reader.disconnectSource(source)
+            if (source === root.command + " --check-now") {
+                root.checking = false
+                try {
+                    const result = JSON.parse(data.stdout)
+                    root.updateMessage = result.failed ? "Couldn’t verify updates. Try again." :
+                        result.softwareFailed ? "Widget update failed. Try again." :
+                        result.installed !== Alarm.version ? "Installed " + result.installed + " · loads at next login" :
+                        "Up to date · " + result.installed
+                } catch (err) { root.updateMessage = "Couldn’t check for updates." }
+            }
             if (source !== root.command) { root.refresh(); return }
             try {
                 const value = JSON.parse(data.stdout)
@@ -170,17 +189,37 @@ PlasmoidItem {
         spacing: Kirigami.Units.smallSpacing
         RowLayout {
             Layout.fillWidth: true
-            PC.Label { text: "Curbside   •   Greenville, WI"; font.bold: true; Layout.fillWidth: true }
+            PC.Label { text: "Curbside"; font.bold: true; Layout.fillWidth: true }
+            PC.ToolButton {
+                id: info
+                text: "About · " + Alarm.version
+                checkable: true
+                onClicked: settings.visible = false
+            }
+            PC.ToolButton {
+                icon.name: "view-refresh"
+                enabled: !root.checking
+                Accessible.name: "Check for updates"
+                PC.ToolTip.text: "Check for updates and install"
+                PC.ToolTip.visible: hovered
+                onClicked: root.checkNow()
+            }
             PC.ToolButton {
                 icon.name: "configure"
                 checkable: true
                 checked: settings.visible
                 Accessible.name: "Reminders and calendar"
-                onClicked: settings.visible = !settings.visible
+                onClicked: { info.checked = false; settings.visible = !settings.visible }
             }
         }
+        PC.Label {
+            visible: root.updateMessage.length > 0
+            text: root.updateMessage
+            Layout.fillWidth: true
+            wrapMode: Text.Wrap
+        }
         RowLayout {
-            visible: !settings.visible && !lookup.checked
+            visible: !info.checked && !settings.visible && !lookup.checked
             Layout.topMargin: Kirigami.Units.smallSpacing
             Layout.bottomMargin: Kirigami.Units.smallSpacing
             Layout.fillWidth: true
@@ -197,10 +236,24 @@ PlasmoidItem {
                 PC.Label { text: root.detail; Layout.fillWidth: true; wrapMode: Text.Wrap; font.bold: true }
             }
         }
+        ColumnLayout {
+            visible: info.checked
+            Layout.fillWidth: true
+            Kirigami.Heading { text: "Curbside " + Alarm.version; level: 2 }
+            PC.Label {
+                Layout.fillWidth: true
+                wrapMode: Text.Wrap
+                text: "Made by KennowTech in Greenville, Wisconsin, with help from open-source contributors.\n\nFree of charge and obligation · MIT license. Independent of the Village of Greenville."
+            }
+            PC.Button { text: "Check for updates"; enabled: !root.checking; onClicked: root.checkNow() }
+            PC.Button { text: "Curbside website ↗"; onClicked: Qt.openUrlExternally("https://apps.kennowtech.com/curbside/") }
+            PC.Button { text: "Source on GitHub ↗"; onClicked: Qt.openUrlExternally("https://github.com/seeknknow/curbside") }
+            PC.Button { text: "Back to pickup"; onClicked: info.checked = false }
+        }
         // Keep the street finder compact on short panels.
         Kirigami.Separator { Layout.fillWidth: true }
         ColumnLayout {
-            visible: !settings.visible
+            visible: !info.checked && !settings.visible
             Layout.fillWidth: true
             RowLayout {
                 Layout.fillWidth: true
@@ -353,9 +406,9 @@ PlasmoidItem {
             PC.Label {
                 Layout.fillWidth: true
                 wrapMode: Text.Wrap
-                text: root.report ? "Curbside 0.1.8 · Calendar through " + root.report.coverage + " · " +
+                text: root.report ? "Curbside " + Alarm.version + " · Calendar through " + root.report.coverage + " · " +
                     (root.report.revision ? "Revision " + root.report.revision : "Bundled dates") +
-                    (root.report.installed && root.report.installed !== "0.1.8" ? "\nWidget " + root.report.installed + " installed · loads at next login" : "") +
+                    (root.report.installed && root.report.installed !== Alarm.version ? "\nWidget " + root.report.installed + " installed · loads at next login" : "") +
                     (root.report.softwareFailed ? "\nWidget update failed · retrying daily" : "") +
                     (root.report.failed && Plasmoid.configuration.autoCalendar ? "\nUpdate feed unavailable" : "") : root.title
             }
@@ -363,12 +416,12 @@ PlasmoidItem {
             PC.ToolButton {
                 text: "Support Curbside (optional) ↗"
                 font.pointSize: Kirigami.Theme.smallFont.pointSize
-                onClicked: Qt.openUrlExternally("https://kennowtech.com/curbside/donate/")
+                onClicked: Qt.openUrlExternally("https://apps.kennowtech.com/curbside/donate/")
             }
         }
         Item { Layout.fillHeight: true }
         PC.ToolButton {
-            visible: !settings.visible
+            visible: !info.checked && !settings.visible
             text: "Village calendar and pickup rules"
             icon.name: "internet-web-browser"
             onClicked: Qt.openUrlExternally("https://www.greenvillewi.gov/department/garbage_and_recycling.php")

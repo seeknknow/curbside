@@ -6,30 +6,32 @@ I have the Village calendar stuck to my refrigerator with a magnet. At 11 PM, my
 
 I spend most of my time on my PC or my phone, so I put the answer there. I built Curbside for my own household in Greenville, Wisconsin. I hope you find it useful too.
 
-Curbside is the first release from [KennowTech Apps](https://kennowtech.com/apps/). [See the roadmap to 1.0.0](#roadmap-to-100).
+Curbside is the first release from [KennowTech Apps](https://apps.kennowtech.com/). [See the roadmap to 1.0.0](#roadmap-to-100).
 
-## Download Curbside 0.1.8
+## Download Curbside 0.1.9
 
-[GitHub release and checksums](https://github.com/seeknknow/curbside/releases/tag/v0.1.8) · [How automatic updates work](#automatic-updates-from-017)
+[GitHub release and checksums](https://github.com/seeknknow/curbside/releases/tag/v0.1.9) · [How automatic updates work](#automatic-updates-from-017)
 
 | Your device | Direct download | Before installing |
 | --- | --- | --- |
-| Android 13+ | [Android app and widget · APK](https://kennowtech.com/curbside/releases/Curbside-0.1.8.apk) | Developer-signed, outside Google Play |
-| Windows x64 | [Windows installer · EXE](https://kennowtech.com/curbside/releases/Curbside%20Setup%200.1.8.exe) | Unsigned preview, tested in a Windows 11 VM |
-| KDE Plasma 6 | [Native widget · Plasmoid](https://kennowtech.com/curbside/releases/com.kennowtech.curbside-0.1.8.plasmoid) | Requires Node.js 22+ |
-| Linux x64 | [Desktop app · AppImage](https://kennowtech.com/curbside/releases/Curbside-0.1.8.AppImage) | Needs a system tray |
+| Android 13+ | [Android app and widget · APK](https://apps.kennowtech.com/curbside/releases/Curbside-0.1.9.apk) | Developer-signed, outside Google Play |
+| Windows x64 | [Windows installer · EXE](https://apps.kennowtech.com/curbside/releases/Curbside%20Setup%200.1.9.exe) | Unsigned preview, tested in a Windows 11 VM |
+| KDE Plasma 6 | [Native widget · Plasmoid](https://apps.kennowtech.com/curbside/releases/com.kennowtech.curbside-0.1.9.plasmoid) | Requires Node.js 22+ |
+| Linux x64 | [Desktop app · AppImage](https://apps.kennowtech.com/curbside/releases/Curbside-0.1.9.AppImage) | Needs a system tray |
 
-[Setup and removal](INSTALL.md) · [Checksums](https://kennowtech.com/curbside/releases/SHA256SUMS) · [All releases](https://github.com/seeknknow/curbside/releases) · [KennowTech downloads](https://kennowtech.com/curbside/) · [Contribute](CONTRIBUTING.md)
+[Setup and removal](INSTALL.md) · [Checksums](https://apps.kennowtech.com/curbside/releases/SHA256SUMS) · [All releases](https://github.com/seeknknow/curbside/releases) · [KennowTech downloads](https://apps.kennowtech.com/curbside/) · [Contribute](CONTRIBUTING.md)
 
 The same [signed calendar](calendar/feed.json) serves all four editions. Leave calendar checks enabled to receive verified dates without reinstalling. Offline devices keep their saved schedule.
 
-> **Public preview 0.1.8.** Bundled dates end December 31, 2026. No verified 2027 calendar is included. If dates run out, use the [Village’s official page](https://www.greenvillewi.gov/department/garbage_and_recycling.php) until an updated calendar arrives. Independent of the Village and provided as is without warranty. Alerts may be late or missed. Confirm your route, holiday changes, fees and booking deadlines directly with Public Works.
+> **Public preview 0.1.9.** Bundled dates end December 31, 2026. No verified 2027 calendar is included. If dates run out, use the [Village’s official page](https://www.greenvillewi.gov/department/garbage_and_recycling.php) until an updated calendar arrives. Independent of the Village and provided as is without warranty. Alerts may be late or missed. Confirm your route, holiday changes, fees and booking deadlines directly with Public Works.
 
 KennowTech provides Curbside free of charge and without obligation. The software is fully open source under the MIT license. Fork it for your own community. Ideas, corrections and improvements are welcome.
 
 [KennowTech](https://kennowtech.com/) is a local small business in Greenville, Wisconsin. We offer computer repair, help and training, and we love simply geeking out over technology.
 
 ## See Curbside in action
+
+These screenshots show earlier previews. Version 0.1.9 adds About and update controls.
 
 | Android app | Android home screen widget |
 | --- | --- |
@@ -39,7 +41,7 @@ KennowTech provides Curbside free of charge and without obligation. The software
 | --- | --- |
 | ![Desktop flyout with Wednesday trash, bulk booking and reminder settings](docs/screenshots/desktop.png) | ![Plasma popup with Thursday trash and the bulk booking deadline](docs/screenshots/plasma.png) |
 
-[See all editions on KennowTech](https://kennowtech.com/curbside/#screenshots), including the Windows tray interface. These screenshots show sample dates and two different routes. Choose your own normal weekday during setup.
+[See all editions on KennowTech](https://apps.kennowtech.com/curbside/#screenshots), including the Windows tray interface. These screenshots show sample dates and two different routes. Choose your own normal weekday during setup.
 
 ## Try the Android preview
 
@@ -53,7 +55,7 @@ Left-click the tray icon to toggle the collection popup. Click away or press Esc
 
 **Appearance** offers Follow system, Light and Dark. Follow system reads KDE window and selection colors locally and uses the desktop light/dark preference on other platforms. The translucent popup is part of the tray app and does not require a Plasma extension. On KDE Wayland with XWayland, run with `GTK_IM_MODULE=xim` scoped to Curbside and pass `--ozone-platform=x11` at startup for panel positioning.
 
-- On Linux, make the AppImage executable and launch it on a desktop with a system tray. If FUSE is unavailable, use `./Curbside-0.1.8.AppImage --appimage-extract-and-run`. KDE Plasma is the tested desktop.
+- On Linux, make the AppImage executable and launch it on a desktop with a system tray. If FUSE is unavailable, use `./Curbside-0.1.9.AppImage --appimage-extract-and-run`. KDE Plasma is the tested desktop.
 - On Windows, the preview installer is unsigned by Microsoft Authenticode. The installer ran in a Windows 11 virtual machine. Verify the release checksum before use.
 - Choose **Collection day** if you know your weekday. Otherwise, open **Help me find my day · offline**, pick your street and, when needed, your block and odd or even side. For example, W6100s covers W6100 through W6199. If unavailable or unclear, call Greenville Public Works at 920-757-7276.
 - One cart means trash. Two carts mean trash and recycling. A question mark means to check your route or calendar. Read the status text for details. Collection stays visible through the end of the day in Central time.
@@ -61,11 +63,11 @@ Left-click the tray icon to toggle the collection popup. Click away or press Esc
 - In **Reminders and sound**, choose separate Central times for the day before cart collection and Tuesday bulk booking. Reminders start disabled and default to 6 PM. The desktop must be awake with Curbside running. A missed reminder can catch up later the same day.
 - Select No sound, Soft chime, Sunrise, Twin bell or a local WAV, MP3, OGG, FLAC or M4A file. Use **Test** to preview. Audio plays for up to 30 seconds. Desktop files are limited to 25 MB. Keep the file in place because Curbside stores its path locally. If decoding fails, Curbside attempts the built-in chime. Audio follows system volume and output routing.
 
-## Automatic updates from 0.1.7
+## About and updates
 
-**Already running 0.1.7?** Leave automatic updates on. Android may request confirmation. The Plasma interface reloads at the next login.
+Open **About** beside the version to find KennowTech credits, the Curbside website and GitHub. On the Android widget, tap the carts or version for About and the circular arrow for updates. On Plasma, click the refresh icon beside About. In the desktop panel or Android app, select **Check for updates**.
 
-**Coming from 0.1.6 or earlier?** [Install 0.1.8 once](INSTALL.md#upgrading-from-an-earlier-preview) to enable automatic software updates. Newer releases use the same signed feed for software and collection dates. Automatic checks can be disabled at any time. Downloads can use mobile data.
+A manual check runs immediately, even when scheduled checks are paused. It verifies and installs available software and calendar updates. Android may ask for confirmation. Plasma loads new interface code at your next login. Windows and Linux may restart Curbside.
 
 | Edition | What happens after verification |
 |---|---|
@@ -91,7 +93,7 @@ The offline index contains streets and aggregated route labels. It uses the [Vil
 
 The app checks KennowTech at startup and every 24 hours while open. Disable checks in **Calendar and updates**. Checks send ordinary network information such as your IP address. When a newer Windows version is available, Electron also sends a locally generated, persistent random installation ID to KennowTech for phased rollouts. It does not include your street, route or reminder settings. Signed calendar checks use the bundled public key. A failed check retains saved data. No invented dates after coverage ends.
 
-Questions or feedback? Email [curbside@kennowtech.com](mailto:curbside@kennowtech.com). For private security concerns please use email and omit personal information. If you would like to chip in toward hosting, [support Curbside here](https://kennowtech.com/curbside/donate/).
+Questions or feedback? Email [curbside@kennowtech.com](mailto:curbside@kennowtech.com). For private security concerns please use email and omit personal information. If you would like to chip in toward hosting, [support Curbside here](https://apps.kennowtech.com/curbside/donate/).
 
 ## Build and adapt
 
@@ -101,7 +103,7 @@ For a fork, replace the source URLs, geography, timezone, weekly rules, contact 
 
 ## Calendar maintenance
 
-The [live feed](https://kennowtech.com/curbside/feed.json) and [repository mirror](calendar/feed.json) contain signed calendar data. Published release assets remain snapshots. The watcher compares the official PDF with the latest signed revision. A changed PDF triggers a separate review of both pages. For a 2027 calendar-only update, `bun tools/calendar-update.ts PRIVATE_KEY_PATH` compares the extracted candidate with an independently verified review in `scratch/2027.review.json` and checks the PDF hash. It stages a new signed feed without changing software versions. Keep keys outside the repository. Publish only after checking the source and tests, then verify both mirrors.
+The [live feed](https://apps.kennowtech.com/curbside/feed.json) and [repository mirror](calendar/feed.json) contain signed calendar data. Published release assets remain snapshots. The watcher compares the official PDF with the latest signed revision. A changed PDF triggers a separate review of both pages. For a 2027 calendar-only update, `bun tools/calendar-update.ts PRIVATE_KEY_PATH` compares the extracted candidate with an independently verified review in `scratch/2027.review.json` and checks the PDF hash. It stages a new signed feed without changing software versions. Keep keys outside the repository. Publish only after checking the source and tests, then verify both mirrors.
 
 1. Run `bun tools/zones.ts` to regenerate the aggregate street index. Review changed routes and test ambiguous blocks before packaging.
 2. Run `bun tools/watch.ts` daily with Poppler and Tesseract available. New PDF bytes, missing links, missing years or changed bulk wording require review. The layout reader expects the Greenville 2026 grid. It groups marked days by service week, checks cadence and compares holiday moves with the number of Friday bulk exceptions in the scanned text.

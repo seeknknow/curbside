@@ -56,7 +56,8 @@ async function run(){
   failed=!!cache.failed
   softwareFailed=!!cache.softwareFailed
  }catch{}
- if(process.argv.includes('--sync')&&(!checked||Date.now()-checked>=86400000||checked>Date.now())){
+ const manual=process.argv.includes('--check-now')
+ if(manual||(process.argv.includes('--sync')&&(!checked||Date.now()-checked>=86400000||checked>Date.now()))){
   mkdirSync(dir,{recursive:true,mode:0o700})
   let raw=''
   try{
@@ -70,7 +71,8 @@ async function run(){
   const tmp=path+'.'+process.pid
   writeFileSync(tmp,JSON.stringify({softwareFailed,raw:raw||previous,checked:Date.now(),failed:!raw}),{mode:0o600})
   renameSync(tmp,path)
+  if(manual)console.log(JSON.stringify({failed:!raw,softwareFailed,installed:widgetVersion(join(root,'com.kennowtech.curbside'))}))
  }
- if(!process.argv.includes('--sync'))console.log(JSON.stringify({...report(local(),calendars),revision,failed,softwareFailed,installed}))
+ if(!manual&&!process.argv.includes('--sync'))console.log(JSON.stringify({...report(local(),calendars),revision,failed,softwareFailed,installed}))
 }
 if(process.argv[1]?.endsWith('/report.cjs'))void run()

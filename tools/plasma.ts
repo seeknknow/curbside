@@ -10,7 +10,7 @@ cpSync('plasma',root,{recursive:true})
 const ui=root+'/contents/ui/'
 sounds(ui)
 const alarm=new Bun.Transpiler({loader:'ts'}).transformSync(await Bun.file('src/alarm.ts').text())
-await Bun.write(ui+'Alarm.js','.pragma library\n'+alarm.replace(/^export /gm,'').replace('const tones','var tones'))
+await Bun.write(ui+'Alarm.js','.pragma library\nvar version = '+JSON.stringify(meta.KPlugin.Version)+'\n'+alarm.replace(/^export /gm,'').replace('const tones','var tones'))
 for(const name of ['trash','both','choose','unknown'])await Bun.write(ui+name+'.png',icon(name,96))
 await Bun.write(ui+'Streets.js','.pragma library\nvar index = '+JSON.stringify(streets)+'\n')
 for(const name of ['trash','both','choose','unknown'])await Bun.write(ui+name+'-scene.png',icon(name,192))

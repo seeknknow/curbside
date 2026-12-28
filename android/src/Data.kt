@@ -12,7 +12,7 @@ import java.time.*
 import java.util.Base64
 import javax.net.ssl.HttpsURLConnection
 
-const val site="https://kennowtech.com/curbside/"
+const val site="https://apps.kennowtech.com/curbside/"
 const val village="https://www.greenvillewi.gov/department/garbage_and_recycling.php"
 val Context.prefs get()=getSharedPreferences("curbside",Context.MODE_PRIVATE)
 fun Context.asset(name:String)=assets.open(name).bufferedReader().use{it.readText()}
@@ -51,7 +51,7 @@ class Summary(context:Context,val now:ZonedDateTime=ZonedDateTime.now(central)){
     val book=booking?.let{(if(it==bulk.firstOrNull())"Book by noon " else "For "+it.date.shortDate()+", book by noon ")+it.deadline.toLocalDate().shortDate()}?:"No open booking dates"
     val coverage=years.keys.max()
 }
-fun Context.checkFeed():Boolean=synchronized(Sync::class.java){runCatching{
+fun Context.checkFeed(manual:Boolean=false):Boolean=synchronized(Sync::class.java){runCatching{
     val conn=URL(site+"feed.json").openConnection() as HttpsURLConnection
     val raw=try{
         conn.connectTimeout=6000;conn.readTimeout=6000;conn.instanceFollowRedirects=false
@@ -78,7 +78,7 @@ fun Context.checkFeed():Boolean=synchronized(Sync::class.java){runCatching{
     val version=data.optString("androidVersion","")
     require(version.isEmpty()||version.matches(Regex("[0-9]+[.][0-9]+[.][0-9]+")))
     prefs.edit().putString("plans",calendars.toString()).putInt("revision",rev).putString("androidVersion",version).commit()
-    runCatching{updateSoftware(version,data.optJSONObject("files")?.optString("android").orEmpty())}
+    runCatching{updateSoftware(version,data.optJSONObject("files")?.optString("android").orEmpty(),manual)}
         .onFailure{updateStatus("App update failed. Your installed version is unchanged.")}
     true
 }.getOrDefault(false)}

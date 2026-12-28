@@ -36,6 +36,10 @@ window.addEventListener('DOMContentLoaded',()=>{
  .sounds{display:flex;gap:6px;align-items:center}
  .sounds select{width:54%}
  .alarms small{display:block;overflow-wrap:anywhere;letter-spacing:0;font-weight:400}
+ dialog{width:min(285px,75vw);padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--fg)}
+ dialog::backdrop{background:#06182599}
+ dialog button{width:100%;margin-top:6px}
+ header .about{float:none;font:600 13px system-ui;color:#ffdc84;background:none;padding:4px 0}
  :focus-visible{outline:2px solid var(--fg);outline-offset:2px}
  `
  document.head.append(style)
@@ -51,7 +55,18 @@ window.addEventListener('DOMContentLoaded',()=>{
  dismiss.onclick=()=>send('dismiss')
  const scene=el(head,'img')
  scene.alt=''
- el(head,'small','CURBSIDE  •  GREENVILLE')
+ const about=el(head,'button','About Curbside')
+ about.className='about'
+ const info=el(document.body,'dialog')
+ info.setAttribute('aria-labelledby','about-title')
+ const heading=el(info,'strong')
+ heading.id='about-title'
+ el(info,'p','Made by KennowTech in Greenville, Wisconsin, with help from open-source contributors.')
+ el(info,'p','Free of charge and obligation · MIT license. Independent of the Village of Greenville.')
+ el(info,'button','Curbside website ↗').onclick=()=>send('website')
+ el(info,'button','Source on GitHub ↗').onclick=()=>send('github')
+ el(info,'button','Close').onclick=()=>info.close()
+ about.onclick=()=>info.showModal()
  const title=el(head,'h1'),when=el(head,'div')
  const main=el(document.body,'main')
  const days=el(main,'section')
@@ -98,10 +113,19 @@ window.addEventListener('DOMContentLoaded',()=>{
  appearance.className='appearance'
  const theme=el(appearance,'select')
  theme.onchange=()=>send(theme.value)
+ const update=el(main,'button','Check for updates')
+ update.onclick=()=>send('check-now')
+ const notice=el(main,'div')
+ notice.setAttribute('role','status')
  const foot=el(main,'footer','Central time · Greenville, WI · ')
  const support=el(foot,'button','Optional support ↗')
  support.onclick=()=>send('support')
  ipcRenderer.on('state',(_,s)=>{
+  update.disabled=s.busy||!s.canCheck
+  update.textContent=s.ready?'Restart to install':s.busy?'Checking…':'Check for updates'
+  notice.textContent=s.status
+  about.textContent='About Curbside · '+s.version
+  heading.textContent='Curbside '+s.version
   if(!theme.length)for(const [key,name] of Object.entries<string>(s.themeNames))theme.add(new Option(name,key))
   theme.value=s.theme
   for(const key of ['bg','fg','accent','selected'])document.documentElement.style.setProperty('--'+key,s.palette[key]||'')

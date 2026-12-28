@@ -68,20 +68,24 @@ function accept(raw:string){
  calendars=verified.calendars
  return verified
 }
-async function check(){
- if(!key||prefs.offline||busy)return
+async function check(manual=false){
+ if(!key||(!manual&&prefs.offline)||busy)return
+ if(install){if(manual)install();return}
  busy=true
+ status='Checking for updates…'
+ sendPanel()
  try{
   const response=await fetch(host+'feed.json',{redirect:'error',signal:AbortSignal.timeout(15000)})
   if(!response.ok)throw Error()
   const raw=await response.text()
   const feed=accept(raw)
   save('feed.json',raw)
-  status='Calendar verified · revision '+revision
+  status='Up to date · calendar revision '+revision
   if(app.isPackaged&&!install){
-   try{install=await program(feed,app.getVersion(),()=>!prefs.offline)}
+   try{install=await program(feed,app.getVersion(),()=>manual||!prefs.offline)}
    catch{status='Calendar verified · app update failed, will retry'}
    if(install){
+    if(manual){install();return}
     status='Verified '+feed.version+' · restarting when idle'
     const timer=setInterval(()=>{
      if(prefs.offline){clearInterval(timer);install=undefined;return}
@@ -90,9 +94,10 @@ async function check(){
    }
   }
  }catch{status='Check failed · using saved calendar'}
- finally{busy=false;refresh()}
+ finally{busy=false;refresh();sendPanel()}
 }
 const info=(label:string):Item=>({label,enabled:false})
+const repository='https://github.com/seeknknow/curbside'
 const link=(label:string,url:string):Item=>({label,click:()=>{void shell.openExternal(url)}})
 const sep:Item={type:'separator'}
 function choose(day:Route){set({day,last:undefined})}
@@ -183,8 +188,8 @@ function refresh(){
  {label:'Edit times and sound',click:showPanel}]},
  {label:'Calendar and updates',submenu:[info(prefs.offline?'Automatic checks paused':status),...calendars.map(c=>link(c.year+' · Village PDF ↗',c.source)),
  {label:'Update calendar and app automatically',type:'checkbox',enabled:!!key,checked:!!key&&!prefs.offline,click:()=>{set({offline:!prefs.offline});void check()}},
- {label:'Check now',enabled:!!key&&!prefs.offline&&!busy,click:()=>{void check()}}]},
- {label:'About Curbside',submenu:[{label:'About and privacy',click:()=>{void dialog.showMessageBox({title:'Curbside',message:'Curbside '+app.getVersion()+' · KennowTech',detail:'Free and open source under MIT. Independent of the Village. No advertising, telemetry or account. Your route, preferences, reminder dates and verified schedules stay on this device. Street lookup works offline. Checks contact KennowTech without a street or route. The server can see your IP address. External links open in your browser.\n\nGreenville Public Works · 920-757-7276'})}},link('KennowTech ↗','https://kennowtech.com/'),link('Support Curbside (optional) ↗',host+'donate/')]} )
+ {label:'Check now',enabled:!!key&&!busy,click:()=>{void check(true)}}]},
+ {label:'About Curbside',submenu:[{label:'About and privacy',click:()=>{void dialog.showMessageBox({title:'Curbside',message:'Curbside '+app.getVersion()+' · KennowTech',detail:'Free and open source under MIT. Independent of the Village. No advertising, telemetry or account. Your route, preferences, reminder dates and verified schedules stay on this device. Street lookup works offline. Checks contact KennowTech without a street or route. The server can see your IP address. External links open in your browser.\n\nGreenville Public Works · 920-757-7276'})}},link('Curbside website ↗',host),link('GitHub ↗',repository),link('Support Curbside (optional) ↗',host+'donate/')]} )
  if(install)items.push({label:'Restart to install verified update',click:install})
  items.push(sep,{label:'Quit Curbside',click:()=>app.quit()})
  const id=JSON.stringify(items)
@@ -220,7 +225,7 @@ function sendPanel(){
  const bulk=schedule('Thursday',now,calendars)
  const open=bulk.find(row=>!row.closed)
  panel.webContents.send('state',{
-  day:prefs.day,streets,routes,theme:prefs.theme,themeNames,palette:prefs.theme==='system'?colors():{},
+  version:app.getVersion(),busy,status,ready:!!install,canCheck:!!key,day:prefs.day,streets,routes,theme:prefs.theme,themeNames,palette:prefs.theme==='system'?colors():{},
   scene:!prefs.day?'choose':!pickup||pickup.recycling===null?'unknown':pickup.recycling?'both':'trash',
   title:pickup?.carts??(prefs.day?'Waiting for new dates':'Pick your usual day'),
   when:pickup?describe(pickup,now.date)+' · by 5 AM':prefs.day?'No verified pickup yet. Check the Village calendar.':'Select your regular weekday or find it below.',
@@ -288,7 +293,8 @@ app.on('second-instance',showPanel)
 app.on('activate',showPanel)
 ipcMain.on('action',(event,value)=>{
  if(event.sender!==panel?.webContents)return
- if(routes.includes(value))choose(value)
+ if(value==='check-now')void check(true)
+ else if(routes.includes(value))choose(value)
  else if(themes.includes(value))changeTheme(value)
  else if(value==='carts')set({remind:!prefs.remind})
  else if(value==='bulk')set({bulk:!prefs.bulk})
@@ -303,6 +309,8 @@ ipcMain.on('action',(event,value)=>{
    sendPanel()
   }
  }
+ else if(value==='website')void shell.openExternal(host)
+ else if(value==='github')void shell.openExternal(repository)
  else if(value==='rules')void shell.openExternal(village)
  else if(value==='support')void shell.openExternal(host+'donate/')
  else if(value==='dismiss')panel?.hide()

@@ -6,14 +6,14 @@
     "Description": "Trash, recycling and bulk collection for Greenville, Wisconsin",
     "Icon": "user-trash",
     "Category": "Date and Time",
-    "Version": "0.1.8",
+    "Version": "0.1.9",
     "License": "MIT",
     "Authors": [
       {
         "Name": "KennowTech"
       }
     ],
-    "Website": "https://kennowtech.com/"
+    "Website": "https://apps.kennowtech.com/curbside/"
   },
   "X-Plasma-API-Minimum-Version": "6.0"
 }

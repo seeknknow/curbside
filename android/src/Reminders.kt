@@ -58,6 +58,15 @@ fun Context.drawWidgets(s:Summary){
     v.setTextColor(R.id.sub,Color.parseColor(if(dark)"#FFDD86" else "#155B61"))
     v.setTextViewText(R.id.sub,s.detail)
     v.setTextViewText(R.id.bulk,s.bulkLabel+if(s.booking!=null)"\n"+s.book else "")
+    v.setTextViewText(R.id.version,"ⓘ "+appVersion)
+    v.setTextColor(R.id.version,ink)
+    v.setTextColor(R.id.update,ink)
+    v.setOnClickPendingIntent(R.id.update,PendingIntent.getActivity(this,20,Intent(this,CheckUpdates::class.java),
+        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
+    v.setContentDescription(R.id.about,"About Curbside "+appVersion)
+    v.setOnClickPendingIntent(R.id.about,PendingIntent.getActivity(this,19,
+        Intent(this,Main::class.java).setAction("com.kennowtech.curbside.ABOUT"),
+        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
     v.setOnClickPendingIntent(R.id.card,openApp())
     manager.updateAppWidget(ids,v)
 }

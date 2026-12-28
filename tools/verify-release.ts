@@ -1,7 +1,7 @@
 // Run after signing. Exercise the same disk writes with a local transport and isolated paths.
 import {execFileSync} from 'node:child_process'
 import {join,resolve} from 'node:path'
-import {mkdtempSync,rmSync,statSync} from 'node:fs'
+import {mkdirSync,mkdtempSync,rmSync,statSync} from 'node:fs'
 import {strict as assert} from 'node:assert'
 import {version} from '../package.json'
 import {host,readSigned,checkBinary,appImage,newer} from '../src/updates'
@@ -39,6 +39,22 @@ try{
  assert.equal(widgetVersion(active),version)
  assert.equal(await upgradeWidget(feed,work),false)
  assert.equal(await upgradeWidget(last,work),false)
+ // Manual checks must bypass a fresh cache and return one parseable result to QML.
+ const home=join(work,'home')
+ const installed=join(home,'.local/share/plasma/plasmoids',widget)
+ mkdirSync(installed,{recursive:true})
+ execFileSync('unzip',['-q',resolve('dist',names.plasma!),'-d',installed])
+ const stub=join(work,'transport.ts')
+ await Bun.write(stub,`globalThis.fetch=async(url:string)=>{
+  if(url!==${JSON.stringify(host+'feed.json')}) throw Error('Unexpected endpoint')
+  return new Response(process.env.BAD_FEED?'tampered':Bun.file('dist/feed.json'))
+ }`)
+ for(const bad of [false,true,false]){
+  const output=execFileSync(process.execPath,['--preload',stub,join(installed,'contents/ui/report.cjs'),'--check-now'],
+   {encoding:'utf8',env:{...process.env,HOME:home,XDG_DATA_HOME:join(home,'.local/share'),BAD_FEED:bad?'1':''}})
+  assert.deepEqual(JSON.parse(output),{installed:version,softwareFailed:false,failed:bad})
+ }
+ console.log('U7 manual check, invalid signature and fresh-cache retry verified.')
  const launcher=join(work,'Curbside.AppImage')
  await Bun.write(launcher,'earlier version')
  assert(await appImage(feed,launcher,()=>true))

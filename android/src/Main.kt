@@ -17,6 +17,26 @@ import org.json.JSONObject
 import java.time.*
 import java.util.Locale
 
+private fun Context.manualCheck():String{
+    if(!checkFeed(true))return "Update check failed. Kept existing dates."
+    refresh(false)
+    return prefs.getString("installStatus","").orEmpty().ifEmpty{"Curbside "+appVersion+" is up to date. Calendar verified."}
+}
+
+class CheckUpdates:Activity(){
+    override fun onCreate(state:Bundle?){
+        super.onCreate(state)
+        title="Curbside · "+appVersion
+        val status=TextView(this).apply{setPadding(36,32,36,32);text="Checking for updates…"}
+        val close=Button(this).apply{text="Close";setOnClickListener{finish()}}
+        setContentView(LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;addView(status);addView(close)})
+        Thread{
+            val result=applicationContext.manualCheck()
+            runOnUiThread{if(!isDestroyed)status.text=result}
+        }.start()
+    }
+}
+
 class Main:Activity(){
     lateinit var scroll:ScrollView
     var player:MediaPlayer?=null
@@ -48,6 +68,11 @@ class Main:Activity(){
         }
         setContentView(scroll)
         autoSync()
+        if(state==null && intent.action=="com.kennowtech.curbside.ABOUT") about()
+    }
+    override fun onNewIntent(next:Intent){
+        super.onNewIntent(next)
+        if(next.action=="com.kennowtech.curbside.ABOUT") about()
     }
     override fun onResume(){super.onResume();render()}
     override fun onPause(){stopAudio();super.onPause()}
@@ -176,6 +201,14 @@ class Main:Activity(){
             if(old!=null&&old!=uri.toString())runCatching{contentResolver.releasePersistableUriPermission(Uri.parse(old),Intent.FLAG_GRANT_READ_URI_PERMISSION)}
         }.onFailure{message("Choose a file available on this phone")}
     }
+    private fun about(){
+        AlertDialog.Builder(this)
+            .setTitle("About Curbside · "+appVersion)
+            .setMessage("Made by KennowTech in Greenville, Wisconsin, with help from open-source contributors.\n\nFree of charge and obligation · MIT license. Independent of the Village of Greenville.")
+            .setNeutralButton("Website"){_,_->link(site)}
+            .setNegativeButton("GitHub"){_,_->link("https://github.com/seeknknow/curbside")}
+            .setPositiveButton("Close",null).show()
+    }
     fun pin(){
         val wm=AppWidgetManager.getInstance(this)
         if(!wm.isRequestPinAppWidgetSupported||!wm.requestPinAppWidget(ComponentName(this,PickupWidget::class.java),null,null))
@@ -185,7 +218,7 @@ class Main:Activity(){
         val y=scroll.scrollY
         val s=Summary(this)
         val body=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;setPadding(16.dp(),12.dp(),16.dp(),22.dp())}
-        body.label("Curbside",32,ink,true)
+        body.row{addView(TextView(this@Main).apply{text="Curbside";textSize=26f;setTextColor(ink);setTypeface(Typeface.DEFAULT,Typeface.BOLD)},LinearLayout.LayoutParams(0,-2,1f));button("About · "+appVersion){about()}}
         body.label("Greenville, Wisconsin   ·   Central time",14,dim)
         body.block(color("#164B59")){
             row{
@@ -241,14 +274,15 @@ class Main:Activity(){
             toggle("Automatic app and calendar updates","auto",true)
             label("Dates through "+s.coverage+" · "+if(prefs.contains("revision"))"Signed revision "+prefs.getInt("revision",0) else "Bundled calendar")
             if(checkStatus.isNotEmpty())label(checkStatus)
-            button("Check now"){
+            button("Check for updates"){
+                if(checkStatus=="Checking…")return@button
                 checkStatus="Checking…";render()
                 Thread{
-                    val ok=checkFeed()
-                    runOnUiThread{if(!isDestroyed){checkStatus=if(ok)"Verified signed calendar." else "Feed unavailable. Kept existing dates.";render()}}
+                    val result=applicationContext.manualCheck()
+                    runOnUiThread{if(!isDestroyed){checkStatus=result;render()}}
                 }.start()
             }
-            if(prefs.getBoolean("auto",true)){
+            if(prefs.getBoolean("auto",true)||checkStatus.isNotEmpty()){
                 if(!packageManager.canRequestPackageInstalls()){
                     button("Allow automatic app updates"){
                         runCatching{startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,Uri.parse("package:"+packageName)))}

@@ -46,12 +46,12 @@ class InstallResult:BroadcastReceiver(){
     }
 }
 
-fun Context.updateSoftware(version:String,expected:String)=synchronized(updateLock){
+fun Context.updateSoftware(version:String,expected:String,manual:Boolean=false)=synchronized(updateLock){
     if(version.isEmpty()||!newerVersion(version,appVersion)){
         updateStatus("")
         return@synchronized
     }
-    if(!prefs.getBoolean("auto",true))return@synchronized
+    if(!manual&&!prefs.getBoolean("auto",true))return@synchronized
     if(!packageManager.canRequestPackageInstalls()){
         updateStatus("Allow Curbside updates in Android settings.",Intent(this,Main::class.java))
         return@synchronized
@@ -85,7 +85,7 @@ fun Context.updateSoftware(version:String,expected:String)=synchronized(updateLo
         val next=requireNotNull(packageManager.getPackageArchiveInfo(file.path,flags))
         require(next.packageName==packageName && next.versionName==version && next.longVersionCode>old.longVersionCode)
         require(next.signingInfo!!.apkContentsSigners.contentEquals(old.signingInfo!!.apkContentsSigners))
-        if(!prefs.getBoolean("auto",true))return@synchronized
+        if(!manual&&!prefs.getBoolean("auto",true))return@synchronized
         val installer=packageManager.packageInstaller
         val params=PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL)
         params.setAppPackageName(packageName)

@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.kennowtech.curbside" android:versionCode="5" android:versionName="0.1.8">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.kennowtech.curbside" android:versionCode="6" android:versionName="0.1.9">
   <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="35"/>
   <uses-permission android:name="android.permission.INTERNET"/>
   <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
@@ -14,6 +14,7 @@
         <category android:name="android.intent.category.LAUNCHER"/>
       </intent-filter>
     </activity>
+    <activity android:name=".CheckUpdates" android:exported="false" android:excludeFromRecents="true" android:theme="@android:style/Theme.DeviceDefault.Dialog.Alert"/>
     <receiver android:name=".PickupWidget" android:exported="false">
       <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
       <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget"/>
