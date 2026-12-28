@@ -7,7 +7,7 @@ const {JAVA_HOME:j,KOTLIN_HOME:k,ANDROID_JAR:jar,BUILD_TOOLS:b,ANDROID_KEYSTORE:
 if(!j||!k||!jar||!b||!keystore||!pass)throw Error('See android/README.md for build inputs')
 const run=(cmd:string,args:string[],cwd=process.cwd())=>execFileSync(cmd,args,{cwd,stdio:'inherit'})
 mkdirSync('dist',{recursive:true})
-const d=mkdtempSync(resolve('dist/android-')),apk=resolve('dist/Curbside-0.1.9.apk')
+const d=mkdtempSync(resolve('dist/android-')),apk=resolve('dist/Curbside-0.1.10.apk')
 console.log(d)
 cpSync('android/res',d+'/res',{recursive:true})
 for(const path of ['/assets','/res/raw','/res/drawable-nodpi','/classes','/dex'])mkdirSync(d+path)

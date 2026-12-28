@@ -179,9 +179,6 @@ PlasmoidItem {
     }
     fullRepresentation: ColumnLayout {
         id: content
-        SystemPalette { id: desktopColors }
-        Kirigami.Theme.textColor: desktopColors.windowText
-        Kirigami.Theme.backgroundColor: desktopColors.window
         Layout.minimumWidth: Kirigami.Units.gridUnit * 19
         Layout.preferredWidth: Kirigami.Units.gridUnit * 22
         Layout.minimumHeight: Kirigami.Units.gridUnit * 21
@@ -260,7 +257,6 @@ PlasmoidItem {
                 Repeater {
                     model: root.routes
                     PC.Button {
-                    Kirigami.Theme.textColor: desktopColors.buttonText
                         required property string modelData
                         Layout.fillWidth: true
                         text: modelData
@@ -280,7 +276,6 @@ PlasmoidItem {
                 visible: lookup.checked
                 Layout.fillWidth: true
                 PC.ComboBox {
-                    Kirigami.Theme.textColor: desktopColors.buttonText
                     id: street
                     Layout.fillWidth: true
                     Accessible.name: "Street"
@@ -288,7 +283,6 @@ PlasmoidItem {
                     onActivated: block.currentIndex = block.count === 2 ? 1 : 0
                 }
                 PC.ComboBox {
-                    Kirigami.Theme.textColor: desktopColors.buttonText
                     id: block
                     Layout.fillWidth: true
                     Accessible.name: "Block and street side"
@@ -297,7 +291,6 @@ PlasmoidItem {
                     readonly property string found: currentIndex > 0 ? (Streets.index[street.currentText] || {})[currentText] || "" : ""
                 }
                 PC.Button {
-                    Kirigami.Theme.textColor: desktopColors.buttonText
                     visible: root.routes.includes(block.found)
                     text: "Use " + block.found
                     onClicked: { Plasmoid.configuration.routeDay = block.found; lookup.checked = false }
@@ -336,7 +329,6 @@ PlasmoidItem {
             visible: false
             Layout.fillWidth: true
             PC.CheckBox {
-                Kirigami.Theme.textColor: desktopColors.windowText
                 text: "Carts · day before pickup"
                 checked: Plasmoid.configuration.cartReminder
                 onToggled: Plasmoid.configuration.cartReminder = checked
@@ -348,7 +340,6 @@ PlasmoidItem {
                 onChosen: value => Plasmoid.configuration.cartMinute = value
             }
             PC.CheckBox {
-                Kirigami.Theme.textColor: desktopColors.windowText
                 text: "Bulk booking · Tuesday"
                 checked: Plasmoid.configuration.bulkReminder
                 onToggled: Plasmoid.configuration.bulkReminder = checked
@@ -362,7 +353,6 @@ PlasmoidItem {
             RowLayout {
                 Layout.fillWidth: true
                 PC.ComboBox {
-                    Kirigami.Theme.textColor: desktopColors.buttonText
                     id: soundBox
                     Layout.fillWidth: true
                     Accessible.name: "Alert sound"
@@ -398,7 +388,6 @@ PlasmoidItem {
                 text: root.audioStatus || (Plasmoid.configuration.alertSound === "custom" ? Plasmoid.configuration.audioFile.split("/").pop() : "")
             }
             PC.CheckBox {
-                Kirigami.Theme.textColor: desktopColors.windowText
                 text: "Update widget and calendar automatically"
                 checked: Plasmoid.configuration.autoCalendar
                 onToggled: { Plasmoid.configuration.autoCalendar = checked; if (checked) root.sync() }

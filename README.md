@@ -8,22 +8,24 @@ I spend most of my time on my PC or my phone, so I put the answer there. I built
 
 Curbside is the first release from [KennowTech Apps](https://apps.kennowtech.com/). [See the roadmap to 1.0.0](#roadmap-to-100).
 
-## Download Curbside 0.1.9
+## Download Curbside 0.1.10
 
-[GitHub release and checksums](https://github.com/seeknknow/curbside/releases/tag/v0.1.9) · [How automatic updates work](#automatic-updates-from-017)
+This release fixes the paused update message and improves button contrast on light desktops. Plasma follows the shell theme even when application colors differ.
+
+[GitHub release and checksums](https://github.com/seeknknow/curbside/releases/tag/v0.1.10) · [How automatic updates work](#automatic-updates-from-017)
 
 | Your device | Direct download | Before installing |
 | --- | --- | --- |
-| Android 13+ | [Android app and widget · APK](https://apps.kennowtech.com/curbside/releases/Curbside-0.1.9.apk) | Developer-signed, outside Google Play |
-| Windows x64 | [Windows installer · EXE](https://apps.kennowtech.com/curbside/releases/Curbside%20Setup%200.1.9.exe) | Unsigned preview, tested in a Windows 11 VM |
-| KDE Plasma 6 | [Native widget · Plasmoid](https://apps.kennowtech.com/curbside/releases/com.kennowtech.curbside-0.1.9.plasmoid) | Requires Node.js 22+ |
-| Linux x64 | [Desktop app · AppImage](https://apps.kennowtech.com/curbside/releases/Curbside-0.1.9.AppImage) | Needs a system tray |
+| Android 13+ | [Android app and widget · APK](https://apps.kennowtech.com/curbside/releases/Curbside-0.1.10.apk) | Developer-signed, outside Google Play |
+| Windows x64 | [Windows installer · EXE](https://apps.kennowtech.com/curbside/releases/Curbside%20Setup%200.1.10.exe) | Unsigned preview, tested in a Windows 11 VM |
+| KDE Plasma 6 | [Native widget · Plasmoid](https://apps.kennowtech.com/curbside/releases/com.kennowtech.curbside-0.1.10.plasmoid) | Requires Node.js 22+ |
+| Linux x64 | [Desktop app · AppImage](https://apps.kennowtech.com/curbside/releases/Curbside-0.1.10.AppImage) | Needs a system tray |
 
 [Setup and removal](INSTALL.md) · [Checksums](https://apps.kennowtech.com/curbside/releases/SHA256SUMS) · [All releases](https://github.com/seeknknow/curbside/releases) · [KennowTech downloads](https://apps.kennowtech.com/curbside/) · [Contribute](CONTRIBUTING.md)
 
 The same [signed calendar](calendar/feed.json) serves all four editions. Leave calendar checks enabled to receive verified dates without reinstalling. Offline devices keep their saved schedule.
 
-> **Public preview 0.1.9.** Bundled dates end December 31, 2026. No verified 2027 calendar is included. If dates run out, use the [Village’s official page](https://www.greenvillewi.gov/department/garbage_and_recycling.php) until an updated calendar arrives. Independent of the Village and provided as is without warranty. Alerts may be late or missed. Confirm your route, holiday changes, fees and booking deadlines directly with Public Works.
+> **Public preview 0.1.10.** Bundled dates end December 31, 2026. No verified 2027 calendar is included. If dates run out, use the [Village’s official page](https://www.greenvillewi.gov/department/garbage_and_recycling.php) until an updated calendar arrives. Independent of the Village and provided as is without warranty. Alerts may be late or missed. Confirm your route, holiday changes, fees and booking deadlines directly with Public Works.
 
 KennowTech provides Curbside free of charge and without obligation. The software is fully open source under the MIT license. Fork it for your own community. Ideas, corrections and improvements are welcome.
 
@@ -31,7 +33,7 @@ KennowTech provides Curbside free of charge and without obligation. The software
 
 ## See Curbside in action
 
-**Curbside 0.1.9** · Select any image to see it full size. These examples use Wednesday and Thursday routes.
+**Curbside 0.1.9 screenshots** · Select any image to see it full size. These examples use Wednesday and Thursday routes.
 
 | Android app | Home screen widget |
 | --- | --- |
@@ -55,8 +57,8 @@ Left-click the tray icon to toggle the collection popup. Click away or press Esc
 
 **Appearance** offers Follow system, Light and Dark. Follow system reads KDE window and selection colors locally and uses the desktop light/dark preference on other platforms. The translucent popup is part of the tray app and does not require a Plasma extension. On KDE Wayland with XWayland, run with `GTK_IM_MODULE=xim` scoped to Curbside and pass `--ozone-platform=x11` at startup for panel positioning.
 
-- On Linux, make the AppImage executable and launch it on a desktop with a system tray. If FUSE is unavailable, use `./Curbside-0.1.9.AppImage --appimage-extract-and-run`. KDE Plasma is the tested desktop.
-- On Windows, the preview installer is unsigned by Microsoft Authenticode. The installer ran in a Windows 11 virtual machine. Verify the release checksum before use.
+- On Linux, make the AppImage executable and launch it on a desktop with a system tray. If FUSE is unavailable, use `./Curbside-0.1.10.AppImage --appimage-extract-and-run`. KDE Plasma is the tested desktop.
+- On Windows, the preview installer is unsigned by Microsoft Authenticode. We tested installation and the tray panel in Windows 11 using LSW’s QEMU emulator. Verify the release checksum before use.
 - Choose **Collection day** if you know your weekday. Otherwise, open **Help me find my day · offline**, pick your street and, when needed, your block and odd or even side. For example, W6100s covers W6100 through W6199. If unavailable or unclear, call Greenville Public Works at 920-757-7276.
 - One cart means trash. Two carts mean trash and recycling. A question mark means to check your route or calendar. Read the status text for details. Collection stays visible through the end of the day in Central time.
 - Bulk pickup normally runs Thursday for all routes. Buy a sticker for **each item** at Village Hall by **Wednesday noon**. Check the [Village's fees, rules and official calendar](https://www.greenvillewi.gov/department/garbage_and_recycling.php) for eligibility and holiday office hours. This independent reminder cannot book a pickup.

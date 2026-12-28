@@ -8,22 +8,22 @@ window.addEventListener('DOMContentLoaded',()=>{
  :root{color-scheme:light dark;--bg:#fff8e9;--fg:#142d2c;--accent:#136b54;--selected:white;--line:color-mix(in srgb,var(--fg) 22%,transparent)}
  @media(prefers-color-scheme:dark){:root{--bg:#132338;--fg:#ecf6f2;--accent:#ffda80;--selected:#092921}}
  html{overflow:hidden;contain:paint;height:100%}
- body{margin:0;box-sizing:border-box;height:100vh;overflow:auto;border:1px solid var(--line);border-radius:15px;scrollbar-width:thin;background:color-mix(in srgb,var(--bg) 90%,transparent);color:var(--fg);font:14px/1.45 system-ui}
+ body{margin:0;box-sizing:border-box;height:100vh;overflow:auto;border:1px solid var(--line);border-radius:15px;scrollbar-width:thin;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui}
  header{margin:10px 10px 0;padding:13px;display:flow-root;border-radius:18px;background:linear-gradient(115deg,#193450,#185359);color:#fff7e5}
  header img{width:74px;height:74px;float:left;margin-right:13px}
  header small{font-size:11px;color:#ffdc84}header div{font-weight:600;font-size:13px}
- header button{color:white}button:hover,summary:hover{filter:brightness(1.12);text-decoration:underline}
+ header button{color:white;background:#193450}button:hover,summary:hover{text-decoration:underline}
  article{border-inline-start:4px solid #efa33f}
  small{font-weight:650;letter-spacing:1.2px}
  h1{font-size:20px;margin:6px 0 2px;line-height:1.25}
  main{padding:14px 18px}section{display:flex;gap:5px}
- button,select{font:inherit;color:inherit;background:color-mix(in srgb,var(--fg) 6%,transparent);border:1px solid var(--line);border-radius:16px;padding:7px;cursor:pointer}
+ button,select{font:inherit;color:inherit;background:var(--bg);border:1px solid color-mix(in srgb,var(--fg) 55%,var(--bg));border-radius:16px;padding:7px;cursor:pointer}
  option{color:var(--fg);background:var(--bg)}
- button{flex:1;font-weight:600}button[aria-pressed=true]{background:var(--accent);color:var(--selected)}
- header button{float:right;border:none;font-size:21px;line-height:1;padding:3px 8px}
+ button{flex:1;font-weight:600}button[aria-pressed=true]{background:var(--accent);color:var(--selected);border-color:currentColor}
+ header button{float:right;border:1px solid #ffffff80;font-size:21px;line-height:1;padding:3px 8px}
  details{margin:10px 0}summary{cursor:pointer;font-weight:600}
  select{display:block;width:100%;margin:6px 0}
- article{background:color-mix(in srgb,var(--accent) 14%,transparent);border-radius:16px;padding:11px 13px;margin:12px 0}
+ article{background:var(--bg);border-radius:16px;padding:11px 13px;margin:12px 0}
  strong{font-size:16px}label{display:block;margin:8px 0;cursor:pointer}
  input{accent-color:var(--accent);vertical-align:middle;margin:0 8px 0 0;width:16px;height:16px}
  footer{font-size:12px;margin-top:8px}
@@ -39,7 +39,8 @@ window.addEventListener('DOMContentLoaded',()=>{
  dialog{width:min(285px,75vw);padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--fg)}
  dialog::backdrop{background:#06182599}
  dialog button{width:100%;margin-top:6px}
- header .about{float:none;font:600 13px system-ui;color:#ffdc84;background:none;padding:4px 0}
+ header .about{float:none;border:none;font:600 13px system-ui;color:#ffdc84;background:none;padding:4px 0}
+ header :focus-visible{outline-color:white}
  :focus-visible{outline:2px solid var(--fg);outline-offset:2px}
  `
  document.head.append(style)
@@ -123,6 +124,7 @@ window.addEventListener('DOMContentLoaded',()=>{
  ipcRenderer.on('state',(_,s)=>{
   update.disabled=s.busy||!s.canCheck
   update.textContent=s.ready?'Restart to install':s.busy?'Checking…':'Check for updates'
+  notice.setAttribute('aria-live','polite')
   notice.textContent=s.status
   about.textContent='About Curbside · '+s.version
   heading.textContent='Curbside '+s.version
