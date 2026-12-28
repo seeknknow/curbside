@@ -1,0 +1,19 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Id": "com.kennowtech.curbside",
+    "Name": "Curbside",
+    "Description": "Trash, recycling and bulk collection for Greenville, Wisconsin",
+    "Icon": "user-trash",
+    "Category": "Date and Time",
+    "Version": "0.1.5",
+    "License": "MIT",
+    "Authors": [
+      {
+        "Name": "KennowTech"
+      }
+    ],
+    "Website": "https://kennowtech.com/"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

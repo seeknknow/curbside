@@ -1,0 +1,7 @@
+# Help improve Curbside
+
+[Open an issue](https://github.com/seeknknow/curbside/issues) or email [curbside@kennowtech.com](mailto:curbside@kennowtech.com). Suggestions, accessibility feedback, documentation and code contributions are welcome. For a schedule correction, include the regular weekday, date and official source. For bugs, include the edition, version, operating system, steps and expected result. Omit your address, private logs and unredacted screenshots. Report security concerns privately by email.
+
+Fork the repository, create a focused branch and follow the [build instructions](README.md#build-and-adapt). Run `bun test` and `bun run build`. Include a regression test for changed behavior and check light and dark modes for interface work. See the [Android](android/README.md) and [Plasma](plasma/README.md) build notes. Describe what you checked and anything you could not test in a pull request. Submit only work you can share under the MIT license. Never include signing keys, personal data or private service configuration.
+
+Adapting Curbside for another community? Start with its authoritative schedule and data permissions. Replace the route index, time zone, pickup and booking rules, icons or branding as needed, application IDs, contact links, signing identity and update service. Exercise holidays, ambiguous streets and calendar expiry before distribution. Please make clear who maintains your edition.

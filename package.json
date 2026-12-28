@@ -1,0 +1,54 @@
+{
+  "name": "curbside",
+  "productName": "Curbside",
+  "version": "0.1.5",
+  "author": "KennowTech",
+  "description": "Private trash, recycling and bulky pickup reminders for Greenville, Wisconsin",
+  "license": "MIT",
+  "main": "out/main.cjs",
+  "scripts": {
+    "build": "bun tools/build.ts",
+    "android": "bun tools/android.ts",
+    "plasma": "bun tools/plasma.ts",
+    "start": "bun run build && electron .",
+    "pack": "bun run build && electron-builder --publish never"
+  },
+  "build": {
+    "appId": "com.kennowtech.curbside",
+    "icon": "out/icon.png",
+    "files": [
+      "out/**"
+    ],
+    "linux": {
+      "target": "AppImage",
+      "category": "Utility"
+    },
+    "win": {
+      "target": "nsis",
+      "signExecutable": false
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "publish": {
+      "provider": "generic",
+      "url": "https://kennowtech.com/curbside/releases/"
+    }
+  },
+  "trustedDependencies": [
+    "electron"
+  ],
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/bun": "^1.5.0",
+    "@types/node": "^26.6.12",
+    "@types/pngjs": "^6.0.5",
+    "electron": "45.8.2",
+    "electron-builder": "^26.18.0",
+    "pngjs": "^7.0.0",
+    "typescript": "^7.1.2"
+  }
+}

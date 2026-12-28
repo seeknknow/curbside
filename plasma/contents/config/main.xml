@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="routeDay" type="String"><default></default></entry>
+    <entry name="cartReminder" type="Bool"><default>false</default></entry>
+    <entry name="bulkReminder" type="Bool"><default>false</default></entry>
+    <entry name="cartMinute" type="Int"><default>1080</default></entry>
+    <entry name="bulkMinute" type="Int"><default>1080</default></entry>
+    <entry name="alertSound" type="String"><default>silent</default></entry>
+    <entry name="audioFile" type="String"/>
+    <entry name="autoCalendar" type="Bool"><default>true</default></entry>
+    <entry name="lastCartNotice" type="String"/>
+    <entry name="lastBulkNotice" type="String"/>
+  </group>
+</kcfg>

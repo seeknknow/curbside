@@ -1,0 +1,12 @@
+node_modules/
+out/
+dist/
+scratch/
+*.pem
+*.key
+.env*
+*.jks
+*.p12
+*.keystore
+*.apk
+*.idsig

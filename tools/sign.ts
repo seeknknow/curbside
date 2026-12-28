@@ -1,0 +1,31 @@
+import {sign,createHash} from 'node:crypto'
+import {readSigned,checkBinary} from '../src/updates'
+import {base} from '../src/schedule'
+import {version} from '../package.json'
+const [revision,file,...reviewed]=Bun.argv.slice(2)
+if(!file||!Number.isSafeInteger(+revision))throw Error('Usage: bun tools/sign.ts REVISION PRIVATE_KEY_PATH [REVIEWED_CALENDAR_JSON ...]')
+const files:Record<string,string>={}
+const sums=[]
+for(const [platform,name] of [['linux-x64','Curbside-'+version+'.AppImage'],['win32-x64','Curbside Setup '+version+'.exe']]){
+ const path='dist/'+name
+ const contents=await Bun.file(path).bytes()
+ const digest=createHash('sha512').update(contents).digest('base64')
+ const yml=await Bun.file('dist/latest'+(platform==='linux-x64'?'-linux':'')+'.yml').text()
+ if(!yml.includes('sha512: '+digest)||!yml.includes('url: '+name))throw Error('Check builder metadata')
+ files[platform]=digest
+ sums.push(createHash('sha256').update(contents).digest('hex')+'  '+name)
+ await checkBinary(path,digest)
+}
+const calendars=new Map(base.map(c=>[c.year,c]))
+for(const p of reviewed){
+ const cal=await Bun.file(p).json()
+ calendars.set(cal.year,cal)
+}
+const payload=JSON.stringify({revision:+revision,version,androidVersion:version,calendars:[...calendars.values()],files})
+const signature=sign(null,Buffer.from(payload),await Bun.file(file).text()).toString('base64')
+const raw=JSON.stringify({payload,signature})
+readSigned(raw,await Bun.file('release.pub').text(),+revision)
+await Bun.write('dist/feed.json',raw)
+await Bun.write('dist/SHA256SUMS',sums.join('\n')+'\n')
+console.log('Verified signed feed revision',revision)
+export {}
