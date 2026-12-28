@@ -35,25 +35,25 @@ KennowTech provides Curbside free of charge and without obligation. The software
 
 ## See Curbside in action
 
-**Curbside 1.0.0 screenshots** · Select any image to see it full size. These examples use Wednesday and Thursday routes.
+**Curbside 1.0.1 screenshots** · Select any image to see it full size. These examples use Wednesday and Thursday routes.
 
 | Android app | Home screen widget |
 | --- | --- |
-| ![Pixel app showing About, Thursday trash and an 11 PM reminder](docs/screenshots/android.png?v=1.0.0) | ![Tap the carts for About or the arrow to check for updates](docs/screenshots/widget.png?v=1.0.0) |
+| ![Pixel app showing About, Thursday trash and an 11 PM reminder](docs/screenshots/android.png?v=1.0.1) | ![Tap the carts for About or the arrow to check for updates](docs/screenshots/widget.png?v=1.0.1) |
 
 **Linux tray**
 
-![Wednesday trash and verified calendar revision 11](docs/screenshots/desktop.png?v=1.0.0)
+![Linux tray showing Wednesday trash pickup and the bulk booking deadline](docs/screenshots/desktop.png?v=1.0.1)
 
 **KDE Plasma**
 
-![Plasma showing Up to date and the refresh button](docs/screenshots/plasma.png?v=1.0.0)
+![Plasma showing Up to date and the refresh button](docs/screenshots/plasma.png?v=1.0.1)
 
 **Windows tray**
 
-![Light theme in Windows 11](docs/screenshots/windows.png?v=1.0.0)
+![Light theme in Windows 11](docs/screenshots/windows.png?v=1.0.1)
 
-The Windows screenshot was captured in Windows 11 using LSW. See the [website gallery](https://apps.kennowtech.com/curbside/#screenshots) or open a close-up of [Android About](docs/screenshots/android-about.png?v=1.0.0), [Android update results](docs/screenshots/updates.png?v=1.0.0), [desktop About](docs/screenshots/desktop-about.png?v=1.0.0) or [Plasma About](docs/screenshots/plasma-about.png?v=1.0.0).
+The Windows screenshot was captured in Windows 11 using LSW. See the [website gallery](https://apps.kennowtech.com/curbside/#screenshots) or open a close-up of [Android About](docs/screenshots/android-about.png?v=1.0.1), [Android calendar and software update settings](docs/screenshots/updates.png?v=1.0.1), [desktop About](docs/screenshots/desktop-about.png?v=1.0.1) or [Plasma About](docs/screenshots/plasma-about.png?v=1.0.1).
 
 ## Android app and widget
 
