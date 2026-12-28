@@ -1,7 +1,8 @@
 import {execFileSync} from 'node:child_process'
 import {mkdirSync,cpSync,mkdtempSync,readdirSync} from 'node:fs'
 import {resolve} from 'node:path'
-import {version} from '../package.json'
+const version=(await Bun.file('android/AndroidManifest.xml').text()).match(/android:versionName="(\d+\.\d+\.\d+)"/)?.[1]
+if(!version)throw Error('Invalid Android version')
 import {sounds} from './sounds'
 import {icon} from './icons'
 const {JAVA_HOME:j,KOTLIN_HOME:k,ANDROID_JAR:jar,BUILD_TOOLS:b,ANDROID_KEYSTORE:keystore,ANDROID_PASS_FILE:pass}=process.env

@@ -1,5 +1,7 @@
 # Curbside for Android 13+
 
+[Install or repair Android 1.0.2](../INSTALL.md#android-13-or-later). If the previous build crashes on startup, update it directly from Downloads.
+
 The APK includes a 4×2 home screen widget. Select your route using the local street list or weekday buttons. Only the weekday is saved from the lookup. No location or contacts permission is needed.
 
 Cart alerts run the evening or day before pickup at your selected Central time. Optional bulk reminders run the day before the Wednesday noon booking deadline. Enable notifications and exact alarms for precise scheduling. Android notification volume and Do Not Disturb apply. Select silence, one of three tones or a file through the system picker.
@@ -22,3 +24,5 @@ mkdir -p scratch
 The comparison covers pickup dates, recycling uncertainty, bulk deadlines, calendar expiry and a late Central time reminder.
 
 Use `bun tools/android.ts --unsigned` for a local build check without signing keys. The unsigned APK is for inspection only.
+
+The APK filename follows the manifest version. For an Android-only release, use the existing desktop binaries and `bun tools/sign.ts REVISION PRIVATE_KEY_PATH --android-only`. On an unlocked Android 17 test device with calendar sync enabled, run `bun tools/android-startup.ts SERIAL` after installation. It stops and starts Curbside seven times and checks window focus and the scheduled job.

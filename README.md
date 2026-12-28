@@ -8,17 +8,19 @@ I spend most of my time on my PC or my phone, so I put the answer there. I built
 
 Curbside is the first release from [KennowTech Apps](https://apps.kennowtech.com/). [Update choices in 1.0.1](#about-and-updates).
 
-## Download Curbside 1.0.1
+## Download Curbside
 
-**Upgrading from 1.0.0 or earlier?** The old combined setting can install 1.0.1 automatically. To upgrade by hand, turn it off and download the installer directly. A manual check in the old version can also install software. Once upgraded, automatic software installation is off.
+**Android 1.0.2 fixes a launch crash on Android 17.** If the app closes immediately, open the [new APK](https://apps.kennowtech.com/curbside/releases/Curbside-1.0.2.apk) from Downloads and choose **Update**. Leave the old app installed to keep your settings. [How to allow installation temporarily](INSTALL.md#android-13-or-later). Windows, Linux and KDE Plasma remain on 1.0.1.
+
+**Upgrading from 1.0.0 or earlier?** The old combined setting can install updates automatically. To upgrade by hand, turn it off and download the installer directly. A manual check in the old version can also install software. Once upgraded, automatic software installation is off.
 
 All four editions include Greenville’s verified 2026 and 2027 schedules. A fresh installation works offline from the first launch.
 
-[GitHub release and checksums](https://github.com/seeknknow/curbside/releases/tag/v1.0.1) · [How automatic updates work](#about-and-updates)
+[Android 1.0.2](https://github.com/seeknknow/curbside/releases/tag/v1.0.2) · [Desktop 1.0.1](https://github.com/seeknknow/curbside/releases/tag/v1.0.1) · [How automatic updates work](#about-and-updates)
 
 | Your device | Direct download | Before installing |
 | --- | --- | --- |
-| Android 13+ | [Android app and widget · APK](https://apps.kennowtech.com/curbside/releases/Curbside-1.0.1.apk) | Developer-signed, outside Google Play |
+| Android 13+ | [Android 1.0.2 and widget · APK](https://apps.kennowtech.com/curbside/releases/Curbside-1.0.2.apk) | Developer-signed, outside Google Play |
 | Windows x64 | [Windows installer · EXE](https://apps.kennowtech.com/curbside/releases/Curbside%20Setup%201.0.1.exe) | Unsigned installer, tested in a Windows 11 VM |
 | KDE Plasma 6 | [Native widget · Plasmoid](https://apps.kennowtech.com/curbside/releases/com.kennowtech.curbside-1.0.1.plasmoid) | Requires Node.js 22+ |
 | Linux x64 | [Desktop app · AppImage](https://apps.kennowtech.com/curbside/releases/Curbside-1.0.1.AppImage) | Needs a system tray |

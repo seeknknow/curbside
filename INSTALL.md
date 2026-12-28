@@ -1,10 +1,10 @@
-# Getting started with Curbside 1.0.1
+# Getting started with Curbside
 
 [Download Curbside](https://apps.kennowtech.com/curbside/) for Greenville, Wisconsin. Choose one desktop edition to avoid duplicate reminders. There is no macOS build yet. All four installers include both 2026 and 2027. You can choose a route and see pickups offline. Connect for future updates.
 
 ## Update preferences in 1.0.1
 
-**Upgrading from 1.0.0 or earlier?** The old combined setting can install 1.0.1 automatically. To upgrade by hand, turn it off and download the installer directly. A manual check in the old version can also install software. Once upgraded, automatic software installation is off.
+**Upgrading from 1.0.0 or earlier?** The old combined setting can install updates automatically. To upgrade by hand, turn it off and download the installer directly. A manual check in the old version can also install software. Once upgraded, automatic software installation is off.
 
 Open **About** beside the version to find KennowTech credits, the Curbside website and GitHub. On the Android widget, tap the carts or version for About and the circular arrow for updates. On Plasma, click the refresh icon beside About. In the desktop panel or Android app, select **Check for updates**.
 
@@ -31,9 +31,13 @@ Use the release files from KennowTech or [seeknknow/curbside](https://github.com
 
 ## Android 13 or later
 
-1. Download **Curbside-1.0.1.apk**. This is a directly distributed, developer-signed app outside Google Play. If you trust the source, allow your browser or file manager to install this app when prompted. Turn that permission back off afterward. If Android blocks it, stop and ask for help.
-2. Open Curbside, choose a weekday and tap **Add to home screen**. Approve placement, or long-press an empty home screen area and choose **Widgets → Curbside**. Tap the widget to return to settings.
-3. Enable notifications for alerts and allow alarms and reminders for precise timing. Sound follows notification volume and Do Not Disturb. If you enable automatic software installs, Android may require permission and ask for confirmation. To remove it, uninstall Curbside in Android settings.
+**Android 1.0.2** fixes a crash on launch. If 1.0.1 closes immediately, you can update without opening it. Leave Curbside installed to keep your settings.
+
+1. Download [Curbside-1.0.2.apk](https://apps.kennowtech.com/curbside/releases/Curbside-1.0.2.apk) from KennowTech or the [GitHub release](https://github.com/seeknknow/curbside/releases/tag/v1.0.2). Verify the file as described above. This developer-signed APK is distributed outside Google Play.
+2. Open the file in Downloads. If prompted, tap **Settings** and enable **Allow from this source** only for the browser or file manager opening the APK. Go back and choose **Update** or **Install**.
+3. If you enabled that permission, search Android Settings for **Install unknown apps**, select the same browser or file manager and switch **Allow from this source** off again. On Pixel, use **Settings → Apps → Special app access → Install unknown apps**. Menu names vary. Keep Play Protect enabled. If blocked, stop and contact curbside@kennowtech.com. [Google’s installation guide](https://support.google.com/pixelphone/answer/7391672).
+4. Open Curbside, choose a weekday and tap **Add to home screen**. Approve placement, or long-press an empty home screen area and choose **Widgets → Curbside**. Tap the widget to return to settings.
+5. Enable notifications for alerts and allow alarms and reminders for precise timing. Sound follows notification volume and Do Not Disturb. If you enable automatic software installs, Android may require permission and ask for confirmation. To remove it, uninstall Curbside in Android settings.
 
 ## Windows x64
 

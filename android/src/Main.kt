@@ -63,7 +63,6 @@ class Main:Activity(){
     override fun onCreate(state:Bundle?){
         super.onCreate(state)
         setTheme(if(night)android.R.style.Theme_Material_NoActionBar else android.R.style.Theme_Material_Light_NoActionBar)
-        window.insetsController?.setSystemBarsAppearance(if(night)0 else 24,24)
         scroll=ScrollView(this).apply{
             setBackgroundColor(paper)
             setOnApplyWindowInsetsListener { v,i ->
@@ -72,6 +71,15 @@ class Main:Activity(){
                 i
             }
         }
+        // Some devices have no window decor until the content is attached.
+        scroll.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+            override fun onViewAttachedToWindow(v: View) {
+                val bars = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or
+                    WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
+                v.windowInsetsController?.setSystemBarsAppearance(if (night) 0 else bars, bars)
+            }
+            override fun onViewDetachedFromWindow(v: View) = Unit
+        })
         setContentView(scroll)
         autoSync()
         if(state==null && intent.action=="com.kennowtech.curbside.ABOUT") about()

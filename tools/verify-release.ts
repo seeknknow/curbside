@@ -11,15 +11,24 @@ const key=await Bun.file('release.pub').text()
 const last=readSigned(await Bun.file('calendar/feed.json').text(),key,1)
 const feed=readSigned(await Bun.file('dist/feed.json').text(),key,last.revision+1)
 assert.equal(feed.version,version)
-assert(newer(version,last.version))
+const androidOnly=version===last.version
+if(androidOnly){
+ assert(feed.androidVersion && newer(feed.androidVersion,last.androidVersion??last.version))
+ assert.deepEqual(feed.calendars,last.calendars)
+ assert.deepEqual({...feed.files,android:last.files.android},last.files)
+}else assert(newer(version,last.version)&&feed.androidVersion===version)
 const widget='com.kennowtech.curbside'
 const names:Record<string,string>={
  'linux-x64':'Curbside-'+version+'.AppImage',
  'win32-x64':'Curbside Setup '+version+'.exe',
- android:'Curbside-'+version+'.apk',
+ android:'Curbside-'+feed.androidVersion+'.apk',
  plasma:widget+'-'+version+'.plasmoid'
 }
 for(const [id,name] of Object.entries(names))await checkBinary(join('dist',name),feed.files[id])
+if(androidOnly){
+ console.log('Android hotfix verified all four digests, unchanged desktops and calendars.')
+ process.exit(0)
+}
 const work=mkdtempSync(resolve('dist','test-upgrade-'))
 const original=globalThis.fetch
 try{
