@@ -6,6 +6,7 @@
 
 Use the release files from KennowTech or [seeknknow/curbside](https://github.com/seeknknow/curbside/releases/tag/v0.1.5). Compare the entire result with [SHA256SUMS](https://kennowtech.com/curbside/releases/SHA256SUMS), preferably from the other host. A match checks the bytes and does not certify safety. Stop on any mismatch or unexpected publisher. Keep system protections enabled.
 
+- GitHub names the Windows file `Curbside.Setup.0.1.5.exe`. KennowTech uses spaces instead of the first two dots. Both have the same SHA-256. Use the name you downloaded in the command below.
 - In Windows PowerShell in Downloads, run `Get-FileHash -Algorithm SHA256 -LiteralPath '.\Curbside Setup 0.1.5.exe'`.
 - On Linux, run `sha256sum Curbside-0.1.5.AppImage` or substitute the downloaded filename. An APK can also be checked on a computer before transfer.
 
