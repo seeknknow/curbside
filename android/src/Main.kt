@@ -249,9 +249,17 @@ class Main:Activity(){
                 }.start()
             }
             val newer=prefs.getString("androidVersion","").orEmpty()
-            if(newer.isNotEmpty()&&newer!="0.1.5")button("Android release "+newer+" ↗"){link(site)}
+            if(newer.isNotEmpty()&&newer!="0.1.6")button("Android release "+newer+" ↗"){link(site)}
             label("Checks contact KennowTech without sending your address, route or audio. No tracking or account.")
-            label("Curbside 0.1.5 · MIT · Free from KennowTech. Independent of the Village.")
+            label("Curbside 0.1.6 · MIT · Free from KennowTech. Independent of the Village.")
+            addView(TextView(this@Main).apply{
+                text="Support Curbside (optional) ↗"
+                textSize=13f
+                setTextColor(dim)
+                gravity=Gravity.CENTER_VERTICAL
+                minHeight=48.dp()
+                setOnClickListener{link(site+"donate/")}
+            })
         }
         scroll.removeAllViews()
         scroll.addView(body)

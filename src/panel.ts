@@ -27,6 +27,7 @@ window.addEventListener('DOMContentLoaded',()=>{
  strong{font-size:16px}label{display:block;margin:8px 0;cursor:pointer}
  input{accent-color:var(--accent);vertical-align:middle;margin:0 8px 0 0;width:16px;height:16px}
  footer{font-size:12px;margin-top:8px}
+ footer button{font:inherit;padding:2px 0;background:none;border:0;text-decoration:underline}
  article button{border:0;padding:4px 0 0;text-decoration:underline;background:none}
  .appearance{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin:12px 0 0;padding-top:10px}
  .appearance select{width:auto;margin:0;padding:5px 8px}
@@ -97,7 +98,9 @@ window.addEventListener('DOMContentLoaded',()=>{
  appearance.className='appearance'
  const theme=el(appearance,'select')
  theme.onchange=()=>send(theme.value)
- el(main,'footer','Central time · Greenville, Wisconsin')
+ const foot=el(main,'footer','Central time · Greenville, WI · ')
+ const support=el(foot,'button','Optional support ↗')
+ support.onclick=()=>send('support')
  ipcRenderer.on('state',(_,s)=>{
   if(!theme.length)for(const [key,name] of Object.entries<string>(s.themeNames))theme.add(new Option(name,key))
   theme.value=s.theme

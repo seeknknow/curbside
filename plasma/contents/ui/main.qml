@@ -339,6 +339,11 @@ PlasmoidItem {
                     (root.report.failed && Plasmoid.configuration.autoCalendar ? "\nUpdate feed unavailable" : "") : root.title
             }
             PC.Label { text: "Central time · Audio plays for up to 30 seconds"; opacity: 0.8 }
+            PC.ToolButton {
+                text: "Support Curbside (optional) ↗"
+                font.pointSize: Kirigami.Theme.smallFont.pointSize
+                onClicked: Qt.openUrlExternally("https://kennowtech.com/curbside/donate/")
+            }
         }
         Item { Layout.fillHeight: true }
         PC.ToolButton {
