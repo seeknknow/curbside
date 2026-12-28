@@ -49,7 +49,7 @@ If FUSE is unavailable, run `./Curbside-0.1.8.AppImage --appimage-extract-and-ru
 
 ## KDE Plasma 6
 
-Install Node.js 22 or newer, plasma5support, KDE Notifications, Qt Multimedia and Qt Quick Dialogs through your distribution. Use the standard per-user Plasma data location. From the download directory run
+Install Node.js 22 or newer, plasma5support, KDE Notifications, `notify-send` (libnotify), Qt Multimedia and Qt Quick Dialogs through your distribution. Use the standard per-user Plasma data location. From the download directory run
 
 ```sh
 kpackagetool6 -t Plasma/Applet -i "$PWD/com.kennowtech.curbside-0.1.8.plasmoid"

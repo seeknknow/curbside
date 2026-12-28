@@ -80,17 +80,36 @@ PlasmoidItem {
         let ring = false
         if (pickup && Alarm.due(cfg.cartReminder,minute,cfg.cartMinute,report.tomorrow,pickup.date,cfg.lastCartNotice)) {
             carts.text = pickup.carts + " · tomorrow by 5 AM"
-            carts.sendEvent()
+            notifier.connectSource(pickup.carts === "Trash only" ? notifier.trash :
+                pickup.carts === "Trash + recycling" ? notifier.both : notifier.unknown)
             cfg.lastCartNotice = pickup.date
             ring = true
         }
         if (bookable && Alarm.due(cfg.bulkReminder,minute,cfg.bulkMinute,report.tomorrow,bookable.deadline,cfg.lastBulkNotice)) {
             booking.text = "Buy one sticker per item by noon tomorrow for " + bookable.pickup + "."
-            booking.sendEvent()
+            notifier.connectSource(notifier.bulk)
             cfg.lastBulkNotice = bookable.deadline
             ring = true
         }
         if (ring) playTone()
+    }
+    // Only literal commands. No calendar, file or preference text enters the shell.
+    Support.DataSource {
+        id: notifier
+        engine: "executable"
+        readonly property string base: "notify-send -a Curbside -h boolean:suppress-sound:true "
+        readonly property string cart: base + "-i user-trash 'Curbside' "
+        readonly property string trash: cart + "'Trash only · tomorrow by 5 AM'"
+        readonly property string both: cart + "'Trash + recycling · tomorrow by 5 AM'"
+        readonly property string unknown: cart + "'Trash · confirm recycling · tomorrow by 5 AM'"
+        readonly property string bulk: base + "-i view-calendar 'Curbside · Bulk pickup' 'Buy one sticker per item by noon tomorrow for the next bulk pickup.'"
+        onNewData: (source, data) => {
+            notifier.disconnectSource(source)
+            if (data["exit code"] !== 0) {
+                if (source === notifier.bulk) booking.sendEvent()
+                else carts.sendEvent()
+            }
+        }
     }
     Notifications.Notification { id: carts; eventId: "notification"; title: "Curbside"; iconName: "user-trash"; autoDelete: false }
     Notifications.Notification { id: booking; eventId: "notification"; title: "Curbside · Bulk pickup"; iconName: "view-calendar"; autoDelete: false }
