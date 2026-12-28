@@ -89,9 +89,11 @@ fun Context.refresh(deliver:Boolean)=synchronized(lock){
         var upcoming:ZonedDateTime?=null
         for(row in if(cart)summary.route else summary.bulk){
             val target=if(cart)row.date else row.deadline.toLocalDate()
-            if(target<=today||prefs.getString(kind+"Last","")==target.toString())continue
-            val at=trigger(target,minute)
-            if(at>now){upcoming=at;break}
+            when(reminderState(target,minute,now,prefs.getString(kind+"Last",null))){
+                ReminderState.SKIP->continue
+                ReminderState.FUTURE->{upcoming=trigger(target,minute);break}
+                ReminderState.DUE->Unit
+            }
             if(!deliver){upcoming=now.plusSeconds(2);break}
             val text=if(cart)row.carts+" · "+row.label else "Buy one sticker per item at Village Hall for "+row.label+"."
             if(sendNotice(kind,text))prefs.edit().putString(kind+"Last",target.toString()).commit()

@@ -28,3 +28,10 @@ fun pickups(plans:Map<Int,YearPlan>,day:String,now:ZonedDateTime):List<Pickup>{
     }
 }
 fun trigger(target:LocalDate,minute:Int)=target.minusDays(1).atStartOfDay().plusMinutes(minute.toLong()).atZone(central)
+
+// Shared decision for the alarm receiver and foreground refresh.
+enum class ReminderState { SKIP, FUTURE, DUE }
+fun reminderState(target:LocalDate,minute:Int,now:ZonedDateTime,last:String?):ReminderState{
+    if(target<=now.withZoneSameInstant(central).toLocalDate()||last==target.toString())return ReminderState.SKIP
+    return if(trigger(target,minute)>now)ReminderState.FUTURE else ReminderState.DUE
+}

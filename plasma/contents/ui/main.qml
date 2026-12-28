@@ -334,9 +334,9 @@ PlasmoidItem {
             PC.Label {
                 Layout.fillWidth: true
                 wrapMode: Text.Wrap
-                text: root.report ? "Calendar through " + root.report.coverage + " · " +
+                text: root.report ? "Curbside 0.1.8 · Calendar through " + root.report.coverage + " · " +
                     (root.report.revision ? "Revision " + root.report.revision : "Bundled dates") +
-                    (root.report.installed && root.report.installed !== "0.1.7" ? "\nWidget " + root.report.installed + " installed · loads at next login" : "") +
+                    (root.report.installed && root.report.installed !== "0.1.8" ? "\nWidget " + root.report.installed + " installed · loads at next login" : "") +
                     (root.report.softwareFailed ? "\nWidget update failed · retrying daily" : "") +
                     (root.report.failed && Plasmoid.configuration.autoCalendar ? "\nUpdate feed unavailable" : "") : root.title
             }

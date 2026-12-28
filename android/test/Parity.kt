@@ -19,5 +19,11 @@ fun main(){
     check(count==1098)
     check(clock(1380)=="11:00 PM")
     check(trigger(LocalDate.parse("2026-12-31"),1380).toInstant().toString()=="2026-12-31T05:00:00Z")
+    val day=LocalDate.parse("2026-12-31")
+    val alarm=trigger(day,1380)
+    check(reminderState(day,1380,alarm.minusSeconds(1),null)==ReminderState.FUTURE)
+    check(reminderState(day,1380,alarm,null)==ReminderState.DUE)
+    check(reminderState(day,1380,alarm.plusMinutes(1),day.toString())==ReminderState.SKIP)
+    check(reminderState(day,1380,day.atStartOfDay(central),null)==ReminderState.SKIP)
     println("$count route/date comparisons and Central alarm checks passed")
 }

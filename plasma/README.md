@@ -4,7 +4,7 @@ This edition uses the Plasma panel, native controls, shell popup, colors and com
 
 ## Local installation
 
-Use Plasma 6 with plasma5support, KDE Notifications, Qt Multimedia, Qt Quick Dialogs and Node.js 22 or newer on PATH. Use the standard per-user Plasma data location. Install the preview with `kpackagetool6 -t Plasma/Applet -i /absolute/path/to/com.kennowtech.curbside-0.1.7.plasmoid`. Use `-u` for a package upgrade. Add Curbside to the panel from the widget picker. Plasma restores the widget at login.
+Use Plasma 6 with plasma5support, KDE Notifications, Qt Multimedia, Qt Quick Dialogs and Node.js 22 or newer on PATH. Use the standard per-user Plasma data location. Install the preview with `kpackagetool6 -t Plasma/Applet -i /absolute/path/to/com.kennowtech.curbside-0.1.8.plasmoid`. Use `-u` for a package upgrade. Add Curbside to the panel from the widget picker. Plasma restores the widget at login.
 
 Open the wrench to enable a reminder and set its hour, minute and AM or PM in Central time. The two reminders share a sound. Choose a built-in tone or use the folder button to pick a local audio file. Test previews up to 30 seconds. The audio file stays local. System notification settings can affect banners and sound.
 

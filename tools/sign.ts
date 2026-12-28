@@ -1,11 +1,14 @@
 import {sign,createHash} from 'node:crypto'
-import {readSigned,checkBinary} from '../src/updates'
+import {readSigned,checkBinary,newer} from '../src/updates'
 import {base} from '../src/schedule'
 import {version} from '../package.json'
 const [revision,file,...reviewed]=Bun.argv.slice(2)
 if(!file||!Number.isSafeInteger(+revision))throw Error('Usage: bun tools/sign.ts REVISION PRIVATE_KEY_PATH [REVIEWED_CALENDAR_JSON ...]')
 const prior=readSigned(await Bun.file('calendar/feed.json').text(),await Bun.file('release.pub').text(),1)
 if(+revision<=prior.revision)throw Error('Increase the feed revision')
+if(!newer(version,prior.version))throw Error('Increase the software version')
+if(!newer('1.0.0',version)&&!prior.calendars.some(c=>c.year===2027))
+ throw Error('Hold 1.0 until the reviewed 2027 calendar is in the signed feed')
 const files:Record<string,string>={}
 const sums=[]
 for(const [platform,name] of [['linux-x64','Curbside-'+version+'.AppImage'],['win32-x64','Curbside Setup '+version+'.exe'],['plasma','com.kennowtech.curbside-'+version+'.plasmoid'],['android','Curbside-'+version+'.apk']]){
@@ -23,6 +26,7 @@ for(const [platform,name] of [['linux-x64','Curbside-'+version+'.AppImage'],['wi
 const calendars=new Map([...base,...prior.calendars].map(c=>[c.year,c]))
 for(const p of reviewed){
  const cal=await Bun.file(p).json()
+ if(cal.year===2027)throw Error('Publish the reviewed 2027 calendar through calendar-update.ts first')
  calendars.set(cal.year,cal)
 }
 const payload=JSON.stringify({revision:+revision,version,androidVersion:version,calendars:[...calendars.values()],files})

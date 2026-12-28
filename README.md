@@ -6,22 +6,24 @@ I have the Village calendar stuck to my refrigerator with a magnet. At 11 PM, my
 
 I spend most of my time on my PC or my phone, so I put the answer there. I built Curbside for my own household in Greenville, Wisconsin. I hope you find it useful too.
 
-## Download Curbside 0.1.7
+Curbside is the first release from [KennowTech Apps](https://kennowtech.com/apps/). [See the roadmap to 1.0.0](#roadmap-to-100).
 
-[GitHub release and checksums](https://github.com/seeknknow/curbside/releases/tag/v0.1.7) · [How automatic updates work](#automatic-updates-from-017)
+## Download Curbside 0.1.8
+
+[GitHub release and checksums](https://github.com/seeknknow/curbside/releases/tag/v0.1.8) · [How automatic updates work](#automatic-updates-from-017)
 
 | Your device | Direct download | Before installing |
 | --- | --- | --- |
-| Android 13+ | [Android app and widget · APK](https://kennowtech.com/curbside/releases/Curbside-0.1.7.apk) | Developer-signed, outside Google Play |
-| Windows x64 | [Windows installer · EXE](https://kennowtech.com/curbside/releases/Curbside%20Setup%200.1.7.exe) | Unsigned preview, tested in a Windows 11 VM |
-| KDE Plasma 6 | [Native widget · Plasmoid](https://kennowtech.com/curbside/releases/com.kennowtech.curbside-0.1.7.plasmoid) | Requires Node.js 22+ |
-| Linux x64 | [Desktop app · AppImage](https://kennowtech.com/curbside/releases/Curbside-0.1.7.AppImage) | Needs a system tray |
+| Android 13+ | [Android app and widget · APK](https://kennowtech.com/curbside/releases/Curbside-0.1.8.apk) | Developer-signed, outside Google Play |
+| Windows x64 | [Windows installer · EXE](https://kennowtech.com/curbside/releases/Curbside%20Setup%200.1.8.exe) | Unsigned preview, tested in a Windows 11 VM |
+| KDE Plasma 6 | [Native widget · Plasmoid](https://kennowtech.com/curbside/releases/com.kennowtech.curbside-0.1.8.plasmoid) | Requires Node.js 22+ |
+| Linux x64 | [Desktop app · AppImage](https://kennowtech.com/curbside/releases/Curbside-0.1.8.AppImage) | Needs a system tray |
 
 [Setup and removal](INSTALL.md) · [Checksums](https://kennowtech.com/curbside/releases/SHA256SUMS) · [All releases](https://github.com/seeknknow/curbside/releases) · [KennowTech downloads](https://kennowtech.com/curbside/) · [Contribute](CONTRIBUTING.md)
 
 The same [signed calendar](calendar/feed.json) serves all four editions. Leave calendar checks enabled to receive verified dates without reinstalling. Offline devices keep their saved schedule.
 
-> **Public preview 0.1.7.** Bundled dates end December 31, 2026. No verified 2027 calendar is included. If dates run out, use the [Village’s official page](https://www.greenvillewi.gov/department/garbage_and_recycling.php) until an updated calendar arrives. Independent of the Village and provided as is without warranty. Alerts may be late or missed. Confirm your route, holiday changes, fees and booking deadlines directly with Public Works.
+> **Public preview 0.1.8.** Bundled dates end December 31, 2026. No verified 2027 calendar is included. If dates run out, use the [Village’s official page](https://www.greenvillewi.gov/department/garbage_and_recycling.php) until an updated calendar arrives. Independent of the Village and provided as is without warranty. Alerts may be late or missed. Confirm your route, holiday changes, fees and booking deadlines directly with Public Works.
 
 KennowTech provides Curbside free of charge and without obligation. The software is fully open source under the MIT license. Fork it for your own community. Ideas, corrections and improvements are welcome.
 
@@ -51,7 +53,7 @@ Left-click the tray icon to toggle the collection popup. Click away or press Esc
 
 **Appearance** offers Follow system, Light and Dark. Follow system reads KDE window and selection colors locally and uses the desktop light/dark preference on other platforms. The translucent popup is part of the tray app and does not require a Plasma extension. On KDE Wayland with XWayland, run with `GTK_IM_MODULE=xim` scoped to Curbside and pass `--ozone-platform=x11` at startup for panel positioning.
 
-- On Linux, make the AppImage executable and launch it on a desktop with a system tray. If FUSE is unavailable, use `./Curbside-0.1.7.AppImage --appimage-extract-and-run`. KDE Plasma is the tested desktop.
+- On Linux, make the AppImage executable and launch it on a desktop with a system tray. If FUSE is unavailable, use `./Curbside-0.1.8.AppImage --appimage-extract-and-run`. KDE Plasma is the tested desktop.
 - On Windows, the preview installer is unsigned by Microsoft Authenticode. The installer ran in a Windows 11 virtual machine. Verify the release checksum before use.
 - Choose **Collection day** if you know your weekday. Otherwise, open **Help me find my day · offline**, pick your street and, when needed, your block and odd or even side. For example, W6100s covers W6100 through W6199. If unavailable or unclear, call Greenville Public Works at 920-757-7276.
 - One cart means trash. Two carts mean trash and recycling. A question mark means to check your route or calendar. Read the status text for details. Collection stays visible through the end of the day in Central time.
@@ -61,7 +63,9 @@ Left-click the tray icon to toggle the collection popup. Click away or press Esc
 
 ## Automatic updates from 0.1.7
 
-**Coming from 0.1.6 or earlier?** [Install 0.1.7 once](INSTALL.md#upgrading-from-an-earlier-preview) to enable automatic software updates. Newer releases use the same signed feed for software and collection dates. Automatic checks can be disabled at any time. Downloads can use mobile data.
+**Already running 0.1.7?** Leave automatic updates on. Android may request confirmation. The Plasma interface reloads at the next login.
+
+**Coming from 0.1.6 or earlier?** [Install 0.1.8 once](INSTALL.md#upgrading-from-an-earlier-preview) to enable automatic software updates. Newer releases use the same signed feed for software and collection dates. Automatic checks can be disabled at any time. Downloads can use mobile data.
 
 | Edition | What happens after verification |
 |---|---|
@@ -69,6 +73,17 @@ Left-click the tray icon to toggle the collection popup. Click away or press Esc
 | Linux AppImage | Keep the AppImage in a writable folder. Curbside replaces the file at the same path and relaunches when the popup closes. |
 | KDE Plasma | The package updates without restarting Plasma. The new interface loads at the next login. |
 | Android | Open **Calendar and updates → Allow automatic app updates** and grant Curbside permission if prompted. Android may ask you to tap a notification. The widget updates with the app. |
+
+## Roadmap to 1.0.0
+
+Curbside stays in preview until we verify the Village’s 2027 calendar. The release date depends on the published schedule.
+
+1. **Check every route.** Compare all pickup dates, recycling weeks, holiday shifts and bulk deadlines against the Village’s calendar. Publish the reviewed dates in the signed feed.
+2. **Test the year change.** Check the last 2026 and first 2027 pickups on every edition, including an offline restart after the calendar has synced.
+3. **Confirm reminders.** Check that an 11 PM Central alert sounds once, shows the right carts and leaves the next reminder scheduled.
+4. **Verify upgrades.** Confirm the four editions keep route, theme and sound preferences through an update. Recheck public downloads and recovery after an interrupted download.
+
+[Report a problem or suggest an improvement](https://github.com/seeknknow/curbside/issues) without sharing your street address.
 
 ## Privacy and coverage
 
